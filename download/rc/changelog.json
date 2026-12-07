@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "channel": "rc",
+  "releases": [
+    {
+      "version": "2.0.0-rc.8",
+      "publishedAt": "2026-12-07T03:05:00Z",
+      "notes": {
+        "en": [
+          {
+            "type": "note",
+            "title": "Windows App Runtime",
+            "text": "WinUI is the default on Windows x64 and requires the x64 Windows App Runtime 2.6.5 or later. vPaste falls back to WebView if the runtime is unavailable. Use --main-ui=webview to choose WebView explicitly.",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows signature",
+            "text": "Windows packages are unsigned and may show “Unknown publisher” or SmartScreen warnings.",
+            "platform": "windows"
+          },
+          {
+            "type": "feature",
+            "title": "What’s New",
+            "text": "After an upgrade, vPaste shows the changes since your last acknowledged version and makes the release history available from Settings → About → Release notes."
+          },
+          {
+            "type": "feature",
+            "title": "AppKit paste queue",
+            "text": "macOS has a native queue window for reviewing, reordering, and pasting queued items.",
+            "platform": "macos"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI image tools",
+            "text": "Zoom and copy images directly in the reader and open OCR from a history image.",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "History deletion",
+            "text": "Remove consecutive cards in the Windows and macOS native panels and undo the most recent deletion."
+          },
+          {
+            "type": "improvement",
+            "title": "Card dragging",
+            "text": "Both native panels hide when you drag a history card outside the window, and macOS keeps the point you grabbed under the pointer."
+          },
+          {
+            "type": "improvement",
+            "title": "Paste queue controls",
+            "text": "The native queues highlight the next item, let you remove and restore individual items, and exit directly while still asking before you clear the queue."
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI main panel",
+            "text": "Updated search, tab indicators, card and tag menus, empty states, and the tray switch for clipboard monitoring.",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "AppKit main panel",
+            "text": "History uses Finder file icons, and the toolbar, tab dragging, context menus, tray menu, and pickers have been refined.",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI type labels",
+            "text": "Restored color emoji in onboarding and in the filter editor’s content-type choices.",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI preview and text editor",
+            "text": "Aligned pin and close controls in the rich-text editor and preview windows and corrected editor focus behavior.",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "AppKit fullscreen and shortcuts",
+            "text": "The native panel opens over a fullscreen Space without switching desktops, and shortcuts with Option record the intended key.",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "AppKit appearance and responses",
+            "text": "The queue honors Reduce Transparency, menu icons remain visible on macOS 27, and the panel handles immediate replies during search, preview, deletion, and undo.",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "Link previews",
+            "text": "Turning link previews off also hides their placeholders."
+          }
+        ],
+        "zh": [
+          {
+            "type": "note",
+            "title": "Windows App Runtime",
+            "text": "Windows x64 默认使用 WinUI，需要 x64 Windows App Runtime 2.6.5 或更新版本。运行时不可用会自动回退到 WebView，也可通过 --main-ui=webview 显式选择。",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows 签名",
+            "text": "Windows 安装包暂未签名，可能显示「未知发布者」或 SmartScreen 提示。",
+            "platform": "windows"
+          },
+          {
+            "type": "feature",
+            "title": "更新日志",
+            "text": "升级后，vPaste 会显示自上次确认起的版本变化，也可在「设置 → 关于 → 更新日志」中查看历史版本。"
+          },
+          {
+            "type": "feature",
+            "title": "AppKit 粘贴队列",
+            "text": "macOS 新增原生队列窗口，可查看、重排和粘贴队列条目。",
+            "platform": "macos"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI 图片工具",
+            "text": "可在阅读器中缩放、复制图片，也可从历史图片打开 OCR。",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "历史记录删除",
+            "text": "Windows 和 macOS 原生面板支持连续删除多张历史卡片，并撤销最近一次删除。"
+          },
+          {
+            "type": "improvement",
+            "title": "卡片拖拽",
+            "text": "从窗口拖出历史卡片时，两端原生面板都会隐藏，macOS 会保留鼠标抓住卡片的位置。"
+          },
+          {
+            "type": "improvement",
+            "title": "粘贴队列操作",
+            "text": "原生队列突出显示下一项，支持移除及恢复单个条目，可直接退出，清空队列时仍会请求确认。"
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI 主面板",
+            "text": "调整搜索、标签指示条、卡片和标签菜单、空状态，以及托盘中的剪贴板监听开关。",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "AppKit 主面板",
+            "text": "历史记录使用 Finder 文件图标，并调整工具栏、标签拖拽、右键菜单、托盘菜单和选择器。",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 类型标签",
+            "text": "恢复新手引导和筛选标签编辑器中内容类型的彩色 Emoji。",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 预览和文本编辑器",
+            "text": "统一富文本编辑与预览窗口的置顶和关闭控件，并修复编辑器焦点问题。",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "AppKit 全屏与快捷键",
+            "text": "可在全屏空间直接打开原生面板，并正确记录带 Option 的快捷键。",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "AppKit 外观与操作响应",
+            "text": "队列适配「降低透明度」，修复 macOS 27 菜单图标显示，以及搜索、预览、删除和撤销即刻返回时的响应处理。",
+            "platform": "macos"
+          },
+          {
+            "type": "fix",
+            "title": "链接预览",
+            "text": "关闭链接预览后同步隐藏占位组件。"
+          }
+        ]
+      }
+    }
+  ]
+}
