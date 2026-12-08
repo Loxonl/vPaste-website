@@ -34,6 +34,10 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), "https://vpaste.app/assets/share-cover.jpg");
       const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(schema["@type"], "SoftwareApplication");
+      assert.equal(schema.softwareVersion, "2.0.0");
+      assert.equal(schema.license, "https://www.gnu.org/licenses/gpl-3.0.html");
+      assert.equal(schema.offers?.price, "0");
+      assert.equal(schema.downloadUrl, "https://github.com/Loxonl/vPaste-desktop/releases");
       assert.equal(schema.description, copy[language]["meta.description"]);
       assert.equal(schema.aggregateRating, undefined, "Do not invent review ratings");
       await page.locator(".settings-sheet").scrollIntoViewIfNeeded();
@@ -67,7 +71,9 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
           const world = document.querySelector(".story-world");
           const scale = world.getBoundingClientRect().width / world.offsetWidth;
           const active = document.querySelector('.chapter-copy[aria-hidden="false"]');
-          return [...active.querySelectorAll(".button, .feature-select button, .format-select button, .platform-switch button")].map(el => ({ text: el.textContent, px: parseFloat(getComputedStyle(el).fontSize) * scale, height: el.getBoundingClientRect().height, bottom: el.getBoundingClientRect().bottom }));
+          return [...active.querySelectorAll(".button, .feature-select button, .format-select button, .platform-switch button")]
+            .filter(el => getComputedStyle(el).display !== "none")
+            .map(el => ({ text: el.textContent, px: parseFloat(getComputedStyle(el).fontSize) * scale, height: el.getBoundingClientRect().height, bottom: el.getBoundingClientRect().bottom }));
         });
         assert(controls.every(r => r.px >= 13.9 && r.height >= 43.9 && r.bottom <= 658), "Readable labels and click targets: " + JSON.stringify({ language, n, controls }));
         if (n === 4) {
@@ -141,12 +147,42 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       assert.equal(await p.locator("html").getAttribute("data-platform"), expected);
       assert((await p.locator("[data-platform-shortcut]").allTextContents()).every(text => text === (expected === "macos" ? "Option + V" : "Alt + V")));
       assert.equal(await p.locator(".demo-format-note kbd").textContent(), "Shift + Enter", "Plain-text paste uses the same shortcut on Windows and Mac");
+      // Verify v2.0 platform-adaptive download priority, Finder/Explorer card 4 sync, and release version display.
+      const primaryTarget = expected === "macos" ? "macos" : "windows";
+      assert(await p.locator(`.hero-downloads [data-download="${primaryTarget}"]`).evaluate(el => el.classList.contains("is-platform-primary")), `Primary download button highlights ${primaryTarget}`);
+      assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source em").textContent(), expected === "macos" ? "Finder" : "File Explorer");
+      assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-file-preview strong").textContent(), expected === "macos" ? "~/Demo/vPaste Intro.pdf" : "C:/Demo/vPaste Intro.pdf");
+      assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source img").getAttribute("src"), expected === "macos" ? "/assets/apps/finder.svg" : "/assets/apps/explorer.webp");
+      assert.equal(await p.locator(".intro-heading [data-release-version]").textContent(), "v1.7.0", "Dynamic version badge reads live latest.json");
       await p.close();
+    }
+    // Verify v2.0 Compare mode in Chapter 1, macOS DMG resolver fallback, zero-404 productSource fallback, and Requirements/FAQ dialog.
+    {
+      const v2Page = await browser.newPage({ viewport: { width: 1280, height: 720 }, locale: "zh-CN" });
+      watch(v2Page);
+      await v2Page.goto(base + "/zh/", { waitUntil: "networkidle" });
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "macos", "zh").src), "/assets/product/settings-theme-zh.webp");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_aarch64.app.tar.gz" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-universal": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://evil.example.com/fake.dmg" } })), null);
+      await v2Page.locator(".intro-colophon [data-open-compat]").click();
+      assert.equal(await v2Page.locator("#compat-dialog").evaluate(el => el.open), true, "Requirements & FAQ dialog opens cleanly");
+      assert(await v2Page.locator('#compat-dialog a[href="https://github.com/Loxonl/vPaste-desktop/releases/tag/v1.7.0"]').isVisible(), "v1.7.0 fallback link is present");
+      assert((await v2Page.locator("#compat-dialog").innerText()).includes("--main-ui=webview"), "WebView escape hatch is documented");
+      await v2Page.locator("#compat-dialog [data-close-compat]").click();
+      assert.equal(await v2Page.locator("#compat-dialog").evaluate(el => el.open), false, "Requirements & FAQ dialog closes cleanly");
+      await chapter(v2Page, 1);
+      await v2Page.locator('[data-platform-button="compare"]').click();
+      assert.equal(await v2Page.locator(".continuous-story").getAttribute("data-experience-mode"), "compare");
+      assert(await v2Page.locator(".desktop-compare-stage").isVisible(), "Chapter 1 dual-native compare view displays cleanly");
+      await chapter(v2Page, 2);
+      assert.equal(await v2Page.locator(".continuous-story").getAttribute("data-experience-mode"), "single", "Leaving Chapter 1 restores single-platform mode");
+      await v2Page.close();
     }
     for (const script of ["site-copy.js", "site.js", "story-icons.js", "site-background.js", "product-demos.js", "motion-concepts.js"]) {
       const fallback = await browser.newPage({ viewport: { width: 1280, height: 720 } });
       watch(fallback);
-      await fallback.route(`**/${script}`, route => route.abort());
+      await fallback.route(url => url.pathname.endsWith(`/${script}`), route => route.abort());
       await fallback.goto(base + "/zh/", { waitUntil: "networkidle" });
       assert.equal(await fallback.locator(".story-motion").count(), 0, `${script} failure must not lock the scene`);
       assert.equal(await fallback.locator(".app-content .vp-clip-card").count(), 6);

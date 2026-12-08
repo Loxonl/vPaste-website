@@ -59,7 +59,13 @@ async function jump(page, selector) {
     assert.equal(await page.locator(".privacy-features li").count(), 5);
     await page.waitForTimeout(1300);
     assert(await page.locator(".app-content .vp-clip-card").evaluateAll(cards => cards.some(card => gsap.getProperty(card, "scaleX") < .6)), "The original cards travel into local storage");
-    assert(await page.locator(".local-device").evaluateAll(devices => devices.every(device => device.offsetWidth <= 130)));
+    assert(await page.locator(".local-device").evaluateAll(devices => {
+      const heading = document.querySelector("#privacy .chapter-heading").getBoundingClientRect();
+      return devices.length === 2 && devices.every(device =>
+        device.offsetWidth >= 200 && device.offsetWidth <= 340 &&
+        device.getBoundingClientRect().right < heading.left - 16 &&
+        /^\/assets\/product\/compare-(windows|macos)-(zh|en)\.webp$/.test(device.dataset.compareSrc || ""));
+    }), "Local migration stage presents compact side-by-side Windows/macOS native comparison cards without overlapping copy");
     await jump(page, '[data-chapter-link="0"]');
     assert(await page.locator(".app-content .vp-clip-card").evaluateAll(cards => cards.every((card, i) => card === window.originalCards[i] && Number(getComputedStyle(card).opacity) === 1 && gsap.getProperty(card, "scaleX") === 1)), "Leaving storage restores the original cards");
     await jump(page, '[data-chapter-link="5"]');

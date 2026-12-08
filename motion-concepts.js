@@ -228,10 +228,11 @@
     };
     const stopLoops = () => { demos.stop(); localLoop?.stop(); localLoop = null; recallLoop?.stop(); recallLoop = null; pauseButton.hidden = true; delete story.dataset.demo; };
     const startLoops = () => {
-      if (step === 1) recallLoop = window.createRecallLoop({ actor, desktop });
+      const compareMode = step === 1 && story.dataset.experienceMode === "compare";
+      if (step === 1 && !compareMode) recallLoop = window.createRecallLoop({ actor, desktop });
       if (step >= 2 && step <= 8) { demos.enter(step - 2); story.dataset.demo = String(step - 2); }
       if (step === 15) localLoop = window.createLocalHistoryLoop({ root: dataVisual, actor, cards });
-      pauseButton.hidden = step !== 1 && !(step >= 2 && step <= 8) && step !== 15;
+      pauseButton.hidden = (step !== 1 || compareMode) && !(step >= 2 && step <= 8) && step !== 15;
       pauseLoops();
     };
     const togglePause = () => { paused = !paused; pauseLoops(); };
@@ -249,6 +250,9 @@
       const group = detailGroup(step);
       const sameChapter = !!group && group === detailGroup(index);
       if (index === step || (transitionTween && !(fast && sameChapter && transitionGroup === group))) return false;
+      if (step === 1 && index !== 1 && story.dataset.experienceMode === "compare") {
+        window.vpasteSite.setExperienceMode?.("single");
+      }
       transitionTween?.kill();
       finishIntro();
       stopLoops();
@@ -284,6 +288,7 @@
     };
     jumpTo = (time) => go(stops.reduce((best, value, i) => Math.abs(value - time) < Math.abs(stops[best] - time) ? i : best, 0));
     const wheel = (event) => {
+      if (document.documentElement.dataset.dialogOpen === "true") return;
       // Read the unit first: some browsers use it to choose compatible delta values.
       const mode = event.deltaMode;
       const deltaY = event.deltaY;
@@ -342,6 +347,7 @@
       }
     };
     const keyboard = (event) => {
+      if (document.documentElement.dataset.dialogOpen === "true") return;
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat ||
           event.target.closest("input, textarea, select, [contenteditable=true]") ||
           (event.code === "Space" && event.target.closest("a, button"))) return;
@@ -374,6 +380,9 @@
       announce();
       if (!transitionTween) { stopLoops(); startLoops(); }
     };
+    const refreshPlatform = () => {
+      if (step === 1 && !transitionTween) { stopLoops(); startLoops(); }
+    };
     previous.addEventListener("click", back);
     next.addEventListener("click", forward);
     pauseButton.addEventListener("click", togglePause);
@@ -384,6 +393,7 @@
     story.addEventListener("touchend", touchEnd, { passive: true });
     window.addEventListener("resize", layoutWorld);
     document.addEventListener("vpaste:language", refreshLanguage);
+    document.addEventListener("vpaste:platform", refreshPlatform);
     const initialChapter = sectionIds.indexOf(location.hash.slice(1));
     if (initialChapter > 0) {
       step = stops.indexOf(chapterTimes[initialChapter]);
@@ -413,6 +423,7 @@
       story.removeEventListener("touchend", touchEnd);
       window.removeEventListener("resize", layoutWorld);
       document.removeEventListener("vpaste:language", refreshLanguage);
+      document.removeEventListener("vpaste:platform", refreshPlatform);
       previous.removeEventListener("click", back);
       next.removeEventListener("click", forward);
       pauseButton.removeEventListener("click", togglePause);

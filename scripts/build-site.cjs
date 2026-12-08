@@ -11,12 +11,20 @@ const root = path.resolve(__dirname, "..");
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.route("**/*", route => route.abort());
     const template = fs.readFileSync(path.join(root, "src/page.html"), "utf8");
+    const productDir = path.join(root, "assets/product");
+    const productVariants = fs.existsSync(productDir)
+      ? fs.readdirSync(productDir)
+          .filter(name => /^.+-(windows|macos)-(en|zh)\.webp$/i.test(name))
+          .map(name => name.replace(/\.webp$/i, ""))
+          .sort()
+      : [];
     for (const [language, route] of [["en", ""], ["en", "en"], ["zh", "zh"]]) {
       await page.setContent(template, { waitUntil: "domcontentloaded" });
-      const html = await page.evaluate(({ dictionary, language, route }) => {
+      const html = await page.evaluate(({ dictionary, language, route, productVariants }) => {
         const canonical = `https://vpaste.app/${route ? route + "/" : ""}`;
         document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
         document.documentElement.dataset.language = language;
+        document.documentElement.dataset.productVariants = productVariants.join(",");
         for (const [attribute, target] of [["data-i18n", null], ["data-i18n-alt", "alt"], ["data-i18n-aria", "aria-label"]]) {
           document.querySelectorAll(`[${attribute}]`).forEach(element => {
             const value = dictionary[element.getAttribute(attribute)];
@@ -54,8 +62,26 @@ const root = path.resolve(__dirname, "..");
         link("alternate", "https://vpaste.app/", "x-default");
         const schema = document.createElement("script");
         schema.type = "application/ld+json";
-        schema.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "vPaste", url: canonical, operatingSystem: "Windows, macOS", applicationCategory: "UtilitiesApplication", description: dictionary["meta.description"], inLanguage: document.documentElement.lang, image: "https://vpaste.app/assets/share-cover.jpg" });
+        schema.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "vPaste",
+          softwareVersion: "2.0.0",
+          url: canonical,
+          downloadUrl: "https://github.com/Loxonl/vPaste-desktop/releases",
+          license: "https://www.gnu.org/licenses/gpl-3.0.html",
+          operatingSystem: "Windows 10 (1709+) / Windows 11 (x64, WinUI 3 with WebView fallback), macOS 11.0+ (Apple Silicon & Intel, Liquid Glass on macOS 26)",
+          applicationCategory: "UtilitiesApplication",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          description: dictionary["meta.description"],
+          inLanguage: document.documentElement.lang,
+          image: "https://vpaste.app/assets/share-cover.jpg",
+        });
         document.head.append(schema);
+        document.querySelectorAll("[data-compare-platform]").forEach(slot => {
+          const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
+          slot.dataset.compareSrc = `/assets/product/compare-${plat}-${language}.webp`;
+        });
         document.querySelector('link[rel="icon"]').href = "/assets/favicon.png";
         document.querySelectorAll("[data-language-button]").forEach(link => {
           link.removeAttribute("aria-pressed");
@@ -100,7 +126,7 @@ const root = path.resolve(__dirname, "..");
           image.classList.add("deferred-image");
         });
         return "<!doctype html>\n" + document.documentElement.outerHTML;
-      }, { dictionary: copy[language], language, route });
+      }, { dictionary: copy[language], language, route, productVariants });
       const directory = path.join(root, route);
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(path.join(directory, "index.html"), html.replace(/>\s*</g, ">\n<") + "\n");

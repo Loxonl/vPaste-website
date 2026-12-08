@@ -5,8 +5,16 @@
   const root = document.documentElement;
   const languageLinks = [...document.querySelectorAll("[data-language-button]")];
   const platformButtons = [...document.querySelectorAll("[data-platform-button]")];
+  const story = document.querySelector(".continuous-story");
+  const desktop = document.querySelector("[data-platform-desktop]");
+  const availableVariants = new Set(
+    (root.dataset.productVariants || "").split(",").map(item => item.trim()).filter(Boolean)
+  );
+  const RELEASES_FALLBACK_URL = "https://github.com/Loxonl/vPaste-desktop/releases";
+
   const translate = (scope) => {
     const dictionary = translations[root.dataset.language];
+    if (!dictionary) return;
     for (const [attribute, target] of [["data-i18n", null], ["data-i18n-alt", "alt"], ["data-i18n-aria", "aria-label"]]) {
       scope.querySelectorAll(`[${attribute}]`).forEach(element => {
         const value = dictionary[element.getAttribute(attribute)];
@@ -14,9 +22,88 @@
       });
     }
   };
-  const productSource = image => `/assets/product/${image.dataset.productImage}-${root.dataset.language}.webp`;
-  const loadProductImages = (scope) => scope.querySelectorAll("img[data-product-image]").forEach(image => { image.src = productSource(image); });
-  const updateProductImages = () => document.querySelectorAll("img[data-product-image][src]").forEach(image => { image.src = productSource(image); });
+
+  // Resolve 2.0 platform-specific WebP captures when present in the build manifest; fall back cleanly with zero 404s.
+  const resolveProductSource = (name, platform = root.dataset.platform || "windows", language = root.dataset.language || "en") => {
+    const normalizedPlatform = platform === "macos" ? "macos" : "windows";
+    const variantKey = `${name}-${normalizedPlatform}-${language}`;
+    const fallbackUrl = `/assets/product/${name}-${language}.webp`;
+    if (availableVariants.has(variantKey)) {
+      return { src: `/assets/product/${variantKey}.webp`, fallback: fallbackUrl, variant: variantKey };
+    }
+    return { src: fallbackUrl, fallback: fallbackUrl, variant: null };
+  };
+
+  const productSource = (image, platformOverride) => resolveProductSource(image.dataset.productImage, platformOverride).src;
+
+  const applyProductImage = (image) => {
+    const resolved = resolveProductSource(image.dataset.productImage);
+    image.dataset.productFallback = resolved.fallback;
+    image.onerror = () => {
+      if (image.dataset.productFallback && image.getAttribute("src") !== image.dataset.productFallback) {
+        image.onerror = null;
+        image.src = image.dataset.productFallback;
+      }
+    };
+    image.src = resolved.src;
+  };
+
+  const loadProductImages = (scope) => scope.querySelectorAll("img[data-product-image]").forEach(applyProductImage);
+  const updateProductImages = () => document.querySelectorAll("img[data-product-image][src]").forEach(applyProductImage);
+
+  // Sync dual-native comparison slots so real 2.0 screenshots drop in automatically once added to assets/product/.
+  const updateCompareSources = () => {
+    const lang = root.dataset.language || "en";
+    document.querySelectorAll("[data-compare-platform]").forEach(slot => {
+      const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
+      const key = `compare-${plat}-${lang}`;
+      const expectedSrc = `/assets/product/${key}.webp`;
+      slot.dataset.compareSrc = expectedSrc;
+      const media = slot.querySelector("[data-compare-media]");
+      if (!media) return;
+      if (availableVariants.has(key)) {
+        let img = media.querySelector("img.compare-capture-image");
+        if (!img) {
+          img = document.createElement("img");
+          img.className = "compare-capture-image";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.alt = "";
+          media.append(img);
+        }
+        img.src = expectedSrc;
+        media.classList.add("has-compare-capture");
+      } else {
+        media.classList.remove("has-compare-capture");
+      }
+    });
+  };
+
+  const syncPlatformCardContent = (platform) => {
+    const isMac = platform === "macos";
+    document.querySelectorAll("[data-platform-i18n-windows][data-platform-i18n-macos]").forEach(element => {
+      element.setAttribute("data-i18n", isMac ? element.dataset.platformI18nMacos : element.dataset.platformI18nWindows);
+    });
+    document.querySelectorAll("img[data-icon-windows][data-icon-macos]").forEach(image => {
+      const nextSrc = isMac ? image.dataset.iconMacos : image.dataset.iconWindows;
+      if (nextSrc && image.getAttribute("src") !== nextSrc) image.setAttribute("src", nextSrc);
+    });
+    translate(document);
+  };
+
+  const syncPrimaryDownloadButtons = (platform) => {
+    const isMac = platform === "macos";
+    document.querySelectorAll(".hero-downloads [data-download]").forEach(link => {
+      const target = link.dataset.download;
+      if (target !== "windows" && target !== "macos") return;
+      const isPrimary = (isMac && target === "macos") || (!isMac && target === "windows");
+      link.classList.toggle("button--dark", isPrimary);
+      link.classList.toggle("button--light", !isPrimary);
+      link.classList.toggle("is-platform-primary", isPrimary);
+      link.classList.toggle("is-platform-secondary", !isPrimary);
+    });
+  };
+
   const setLanguage = (language) => {
     root.lang = language === "zh" ? "zh-CN" : "en";
     root.dataset.language = language;
@@ -41,8 +128,10 @@
       link.href = `/${link.dataset.languageButton}/${location.search}${location.hash}`;
     });
     updateProductImages();
+    updateCompareSources();
     document.dispatchEvent(new Event("vpaste:language"));
   };
+
   languageLinks.forEach(link => link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
@@ -51,6 +140,7 @@
     try { localStorage.setItem("vpaste.website.language.v2", language); } catch { /* Storage is optional. */ }
     setLanguage(language);
   }));
+
   let preferred = root.dataset.language;
   if (location.pathname === "/" || location.pathname === "/index.html") {
     let stored = null;
@@ -59,17 +149,42 @@
   }
   setLanguage(preferred);
 
+  const setExperienceMode = (mode) => {
+    const nextMode = mode === "compare" ? "compare" : "single";
+    if (story) story.dataset.experienceMode = nextMode;
+    if (desktop) desktop.dataset.experienceMode = nextMode;
+    const compareStage = desktop?.querySelector(".desktop-compare-stage");
+    if (compareStage) compareStage.setAttribute("aria-hidden", String(nextMode !== "compare"));
+    if (nextMode === "compare") {
+      platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === "compare")));
+    } else {
+      const activePlatform = root.dataset.platform === "macos" ? "macos" : "windows";
+      platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === activePlatform)));
+    }
+    document.dispatchEvent(new CustomEvent("vpaste:platform", { detail: { platform: root.dataset.platform, mode: nextMode } }));
+  };
+
   const setPlatform = (platform, animate = true) => {
+    if (platform === "compare") {
+      setExperienceMode("compare");
+      if (animate && desktop && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.fromTo(desktop, { scale: .992, autoAlpha: .82 }, { scale: 1, autoAlpha: 1, duration: .36, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity,visibility" });
+      }
+      return;
+    }
     const next = platform === "macos" ? "macos" : "windows";
     root.dataset.platform = next;
     document.querySelectorAll("[data-platform-shortcut]").forEach(element => { element.textContent = next === "macos" ? "Option + V" : "Alt + V"; });
     document.querySelectorAll("[data-platform-modifier]").forEach(element => { element.textContent = next === "macos" ? "⌘" : "Ctrl"; });
-    platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === next)));
-    const desktop = document.querySelector("[data-platform-desktop]");
-    if (animate && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    syncPlatformCardContent(next);
+    syncPrimaryDownloadButtons(next);
+    updateProductImages();
+    setExperienceMode("single");
+    if (animate && desktop && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.fromTo(desktop, { scale: .992, autoAlpha: .76 }, { scale: 1, autoAlpha: 1, duration: .42, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity,visibility" });
     }
   };
+
   const reported = navigator.userAgentData?.platform || navigator.platform || "";
   const ua = navigator.userAgent || "";
   const touchMac = navigator.maxTouchPoints > 1 && (/mac/i.test(reported) || /ipad|iphone|ipod/i.test(ua));
@@ -77,30 +192,89 @@
   platformButtons.forEach(button => button.addEventListener("click", () => setPlatform(button.dataset.platformButton)));
   setPlatform(platform, false);
 
-  // Explicit platform buttons work on every device; generic buttons follow the detected platform.
+  // Harden download link resolution and display the live stable release version from /download/stable/latest.json.
+  const isSafeReleaseDownload = (url, extPattern) =>
+    typeof url === "string" &&
+    /^https:\/\/github\.com\/Loxonl\/vPaste-desktop\/releases\/download\//.test(url) &&
+    extPattern.test(url);
+
+  const resolveMacDownloadUrl = (platforms = {}, downloads = {}) => {
+    const explicitCandidates = [
+      downloads?.macos,
+      downloads?.darwin,
+      platforms["darwin-universal"]?.url,
+      platforms["darwin-dmg"]?.url,
+    ];
+    for (const candidate of explicitCandidates) {
+      if (isSafeReleaseDownload(candidate, /\.dmg$/i)) return candidate;
+    }
+    const archiveUrl = platforms["darwin-aarch64"]?.url || platforms["darwin-x86_64"]?.url || "";
+    const derived = /_macos_(aarch64|x86_64)\.app\.tar\.gz$/.test(archiveUrl)
+      ? archiveUrl.replace(/_macos_(aarch64|x86_64)\.app\.tar\.gz$/, "_macos_universal.dmg")
+      : null;
+    return isSafeReleaseDownload(derived, /\.dmg$/i) ? derived : null;
+  };
+
   const downloadPlatform = /windows|win32|win64/i.test(reported + ua) ? "windows" : !touchMac && /macos|macintosh|macintel|mac os x/i.test(reported + ua) ? "macos" : null;
   const downloadLinks = [...document.querySelectorAll("[data-download]")];
-  if (downloadLinks.length) {
+  const versionNodes = [...document.querySelectorAll("[data-release-version]")];
+  if (downloadLinks.length || versionNodes.length) {
     fetch("/download/stable/latest.json", { cache: "no-cache" })
       .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-      .then(({ platforms = {} }) => {
-        // The manifest only lists per-architecture macOS updater archives; the release also publishes a download-only universal .dmg.
-        const universal = url => /_macos_aarch64\.app\.tar\.gz$/.test(url || "") ? url.replace(/_macos_aarch64\.app\.tar\.gz$/, "_macos_universal.dmg") : null;
+      .then(({ version, platforms = {}, downloads = {} }) => {
+        if (typeof version === "string" && /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(version.trim())) {
+          const formatted = `v${version.trim().replace(/^v/i, "")}`;
+          versionNodes.forEach(node => { node.textContent = formatted; });
+          root.dataset.releaseVersion = formatted;
+        }
+        const winUrl = isSafeReleaseDownload(downloads?.windows || platforms["windows-x86_64"]?.url, /\.exe$/i)
+          ? (downloads?.windows || platforms["windows-x86_64"]?.url)
+          : null;
+        const macUrl = resolveMacDownloadUrl(platforms, downloads);
         downloadLinks.forEach(link => {
           const targetPlatform = link.dataset.download || downloadPlatform;
           if (!targetPlatform) return;
           const [label, url] = targetPlatform === "windows"
-            ? ["action.downloadWindows", platforms["windows-x86_64"]?.url]
-            : ["action.downloadMac", universal(platforms["darwin-aarch64"]?.url)];
-          if (!/^https:\/\/github\.com\/Loxonl\/vPaste-desktop\/releases\/download\//.test(url || "")) return;
+            ? ["action.downloadWindows", winUrl]
+            : ["action.downloadMac", macUrl];
+          if (!url) {
+            link.href = RELEASES_FALLBACK_URL;
+            link.setAttribute("target", "_blank");
+            return;
+          }
           link.href = url;
           link.removeAttribute("target");
           link.querySelector("[data-i18n]").setAttribute("data-i18n", label);
           translate(link);
         });
       })
-      .catch(() => { /* Keep the Releases page link. */ });
+      .catch(() => { /* Keep the Releases page link and default version placeholder. */ });
   }
+
+  // Lightweight requirements / fallback / FAQ modal dialog.
+  const compatDialog = document.getElementById("compat-dialog");
+  const openCompatDialog = () => {
+    if (!compatDialog) return;
+    root.dataset.dialogOpen = "true";
+    if (typeof compatDialog.showModal === "function") {
+      if (!compatDialog.open) compatDialog.showModal();
+    } else {
+      compatDialog.setAttribute("open", "");
+    }
+  };
+  const closeCompatDialog = () => {
+    if (!compatDialog) return;
+    if (typeof compatDialog.close === "function" && compatDialog.open) compatDialog.close();
+    else compatDialog.removeAttribute("open");
+    delete root.dataset.dialogOpen;
+  };
+  if (compatDialog) {
+    document.querySelectorAll("[data-open-compat]").forEach(button => button.addEventListener("click", openCompatDialog));
+    compatDialog.querySelectorAll("[data-close-compat]").forEach(button => button.addEventListener("click", closeCompatDialog));
+    compatDialog.addEventListener("click", event => { if (event.target === compatDialog) closeCompatDialog(); });
+    compatDialog.addEventListener("close", () => { delete root.dataset.dialogOpen; });
+  }
+
   const readingDesktop = document.querySelector("[data-platform-desktop]");
   const desktopObserver = new ResizeObserver(entries => {
     entries.forEach(({ target }) => target.style.setProperty("--reading-scale", target.clientWidth / 1120));
@@ -124,6 +298,16 @@
       document.getElementById(button.getAttribute("aria-controls")).scrollIntoView({ behavior: "auto", block: "center" });
     }
   }));
-  window.vpasteSite = { translate, loadProductImages };
+  window.vpasteSite = {
+    translate,
+    loadProductImages,
+    productSource,
+    resolveProductSource,
+    resolveMacDownloadUrl,
+    setPlatform,
+    setExperienceMode,
+    openCompatDialog,
+    closeCompatDialog,
+  };
   root.dataset.enhanced = "true";
 })();

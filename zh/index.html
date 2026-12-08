@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN" data-language="zh" data-platform="windows" data-palette="1" data-palette-logo="white" data-concept="a" data-backdrop="ce" data-background-family="glyphs" data-background-layout="cutout">
+<html lang="zh-CN" data-language="zh" data-platform="windows" data-palette="1" data-palette-logo="white" data-concept="a" data-backdrop="ce" data-background-family="glyphs" data-background-layout="cutout" data-product-variants="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vPaste｜Windows 与 macOS 可视化剪贴板管理器</title>
-<meta name="description" content="vPaste 是一款本机存储的 Windows 与 macOS 剪贴板管理器，用可视化卡片自动分类文本、图片、链接、颜色与文件，支持快速搜索、预览和再次粘贴">
+<title>vPaste v2.0｜Windows (WinUI 3) 与 macOS (液态玻璃) 双端原生剪贴板管理器</title>
+<meta name="description" content="vPaste v2.0 是一款 GPL-3.0 开源本机剪贴板管理器，采用 Windows 原生 WinUI 3 与 macOS AppKit 液态玻璃重塑，内存降至约 100 MB，支持本地图片 OCR、快速搜索、预览与粘贴队列">
 <meta name="theme-color" content="#fafcff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="vPaste｜Windows 与 macOS 可视化剪贴板管理器">
-<meta property="og:description" content="vPaste 是一款本机存储的 Windows 与 macOS 剪贴板管理器，用可视化卡片自动分类文本、图片、链接、颜色与文件，支持快速搜索、预览和再次粘贴">
+<meta property="og:title" content="vPaste v2.0｜Windows (WinUI 3) 与 macOS (液态玻璃) 双端原生剪贴板管理器">
+<meta property="og:description" content="vPaste v2.0 是一款 GPL-3.0 开源本机剪贴板管理器，采用 Windows 原生 WinUI 3 与 macOS AppKit 液态玻璃重塑，内存降至约 100 MB，支持本地图片 OCR、快速搜索、预览与粘贴队列">
 <meta property="og:image" content="https://vpaste.app/assets/share-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/motion-concepts.css">
 <link rel="stylesheet" href="/product-demos.css">
 <link rel="stylesheet" href="/site-background.css">
-<link rel="stylesheet" href="/site-theme.css?v=20261022-balanced-blue">
+<link rel="stylesheet" href="/site-theme.css?v=20261208-v2">
 <script defer="" src="/assets/vendor/gsap-3.15.0.min.js">
 </script>
 <script defer="" src="/site-copy.js">
@@ -30,7 +30,7 @@
 </script>
 <script defer="" src="/site-background.js">
 </script>
-<script defer="" src="/motion-concepts.js?v=20261022-fast-details">
+<script defer="" src="/motion-concepts.js?v=20261208-v2">
 </script>
 <meta property="og:url" content="https://vpaste.app/zh/">
 <meta property="og:site_name" content="vPaste">
@@ -44,7 +44,7 @@
 <link rel="alternate" href="https://vpaste.app/en/" hreflang="en">
 <link rel="alternate" href="https://vpaste.app/zh/" hreflang="zh-CN">
 <link rel="alternate" href="https://vpaste.app/" hreflang="x-default">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"vPaste","url":"https://vpaste.app/zh/","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","description":"vPaste 是一款本机存储的 Windows 与 macOS 剪贴板管理器，用可视化卡片自动分类文本、图片、链接、颜色与文件，支持快速搜索、预览和再次粘贴","inLanguage":"zh-CN","image":"https://vpaste.app/assets/share-cover.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"vPaste","softwareVersion":"2.0.0","url":"https://vpaste.app/zh/","downloadUrl":"https://github.com/Loxonl/vPaste-desktop/releases","license":"https://www.gnu.org/licenses/gpl-3.0.html","operatingSystem":"Windows 10 (1709+) / Windows 11 (x64, WinUI 3 with WebView fallback), macOS 11.0+ (Apple Silicon & Intel, Liquid Glass on macOS 26)","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"vPaste v2.0 是一款 GPL-3.0 开源本机剪贴板管理器，采用 Windows 原生 WinUI 3 与 macOS AppKit 液态玻璃重塑，内存降至约 100 MB，支持本地图片 OCR、快速搜索、预览与粘贴队列","inLanguage":"zh-CN","image":"https://vpaste.app/assets/share-cover.jpg"}</script>
 </head>
 <body class="reconstructed-site">
 <div class="study-backdrop" aria-hidden="true" data-family="glyphs" data-seed="72522374415698564986764039109175775362558060185520166889326183585323754639733375696758390039863613407718927478202773874106329198" style="color: var(--palette-glyph);" data-progress="0">
@@ -251,6 +251,91 @@
 <kbd class="demo-key" data-platform-shortcut="">Alt + V</kbd>
 </div>
 </div>
+<div class="desktop-compare-stage" aria-hidden="true">
+<article class="compare-pane compare-pane--windows" data-compare-platform="windows" data-compare-src="/assets/product/compare-windows-zh.webp">
+<div class="compare-pane__head">
+<span class="compare-pane__os">
+<img class="platform-icon" src="/assets/platforms/platform-windows.svg" width="20" height="20" alt="" decoding="async">
+<strong data-i18n="compare.windowsTitle">Windows · WinUI 3 Fluent</strong>
+</span>
+<kbd class="compare-pane__key">Alt + V</kbd>
+</div>
+<p class="compare-pane__meta" data-i18n="compare.windowsMeta">Acrylic 质感 · Fluent 圆角 · Alt + V</p>
+<div class="compare-pane__frame" data-compare-media="">
+<div class="mini-native-panel mini-native-panel--windows">
+<div class="mini-native-bar">
+<i>
+</i>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<i>
+</i>
+</div>
+<div class="mini-native-cards">
+<span style="--card-accent:#0842d5">
+</span>
+<span style="--card-accent:#06c662">
+</span>
+<span style="--card-accent:#e84032">
+</span>
+<span style="--card-accent:#986100">
+</span>
+<span style="--card-accent:#9f2d1e">
+</span>
+<span style="--card-accent:#107c41">
+</span>
+</div>
+<div class="mini-native-foot" data-i18n="compare.windowsPath">文件资源管理器 · C:/Demo/vPaste Intro.pdf</div>
+</div>
+</div>
+</article>
+<article class="compare-pane compare-pane--macos" data-compare-platform="macos" data-compare-src="/assets/product/compare-macos-zh.webp">
+<div class="compare-pane__head">
+<span class="compare-pane__os">
+<img class="platform-icon" src="/assets/platforms/platform-macos.svg" width="20" height="20" alt="" decoding="async">
+<strong data-i18n="compare.macTitle">macOS · AppKit 液态玻璃</strong>
+</span>
+<kbd class="compare-pane__key">Option + V</kbd>
+</div>
+<p class="compare-pane__meta" data-i18n="compare.macMeta">macOS 26 液态玻璃 · 11–15 磨砂降级 · Option + V</p>
+<div class="compare-pane__frame" data-compare-media="">
+<div class="mini-native-panel mini-native-panel--macos">
+<div class="mini-native-bar">
+<i>
+</i>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<i>
+</i>
+</div>
+<div class="mini-native-cards">
+<span style="--card-accent:#0842d5">
+</span>
+<span style="--card-accent:#06c662">
+</span>
+<span style="--card-accent:#e84032">
+</span>
+<span style="--card-accent:#986100">
+</span>
+<span style="--card-accent:#9f2d1e">
+</span>
+<span style="--card-accent:#107c41">
+</span>
+</div>
+<div class="mini-native-foot" data-i18n="compare.macPath">Finder · ~/Demo/vPaste Intro.pdf</div>
+</div>
+</div>
+</article>
+<p class="compare-stage-note" data-i18n="platform.compareNote">同一套 6 卡工作流，分别为 Windows WinUI 3 与 macOS 26 液态玻璃原生构建</p>
+</div>
 <div class="desktop-reading-window">
 <div class="vp-product-surface reading-product" data-product-surface="history" role="img" aria-label="vPaste 主剪贴板历史窗口，展示类型标签和近期记录" data-i18n-aria="alt.main">
 <div class="vp-app-window">
@@ -392,8 +477,8 @@
 <small data-i18n="product.timeHoursLong">6 小时前</small>
 </span>
 <span class="vp-app-source vp-app-source--explorer">
-<img src="/assets/apps/explorer.webp" alt="" decoding="async">
-<em class="sr-only" data-i18n="product.explorer">文件资源管理器</em>
+<img src="/assets/apps/explorer.webp" data-icon-windows="/assets/apps/explorer.webp" data-icon-macos="/assets/apps/finder.svg" alt="" decoding="async">
+<em class="sr-only" data-i18n="product.explorer" data-platform-i18n-windows="product.explorer" data-platform-i18n-macos="product.finder">文件资源管理器</em>
 </span>
 </header>
 <div class="vp-clip-card__body">
@@ -402,7 +487,7 @@
 <img src="/assets/pdf.svg" alt="" decoding="async">
 <span>PDF</span>
 </div>
-<strong data-i18n="product.fileName">C:/Demo/vPaste Intro.pdf</strong>
+<strong data-i18n="product.fileName" data-platform-i18n-windows="product.fileName" data-platform-i18n-macos="product.fileNameMac">C:/Demo/vPaste Intro.pdf</strong>
 </div>
 </div>
 </article>
@@ -619,8 +704,8 @@
 <small data-i18n="product.timeHoursLong">6 小时前</small>
 </span>
 <span class="vp-app-source vp-app-source--explorer">
-<img src="/assets/apps/explorer.webp" alt="" decoding="async">
-<em class="sr-only" data-i18n="product.explorer">文件资源管理器</em>
+<img src="/assets/apps/explorer.webp" data-icon-windows="/assets/apps/explorer.webp" data-icon-macos="/assets/apps/finder.svg" alt="" decoding="async">
+<em class="sr-only" data-i18n="product.explorer" data-platform-i18n-windows="product.explorer" data-platform-i18n-macos="product.finder">文件资源管理器</em>
 </span>
 </header>
 <div class="vp-clip-card__body">
@@ -629,7 +714,7 @@
 <img src="/assets/pdf.svg" alt="" decoding="async">
 <span>PDF</span>
 </div>
-<strong data-i18n="product.fileName">C:/Demo/vPaste Intro.pdf</strong>
+<strong data-i18n="product.fileName" data-platform-i18n-windows="product.fileName" data-platform-i18n-macos="product.fileNameMac">C:/Demo/vPaste Intro.pdf</strong>
 </div>
 </div>
 </article>
@@ -708,10 +793,11 @@
 <div class="intro-heading">
 <p class="story-kicker">
 <b>vPaste</b>
-<span class="" data-i18n="hero.kicker">每次复制，都清晰可见</span>
+<span class="version-pill" data-release-version="">v2.0.0</span>
+<span class="" data-i18n="hero.kicker">2.0 双端原生重塑 · 约 100 MB 轻量内存</span>
 </p>
 <h1 class="" data-i18n="hero.slogan">剪贴捷径，一键即达</h1>
-<p class="story-description" data-i18n="hero.lede">把复制过的文本、图片、链接、颜色与文件留在清晰的卡片里，随时快捷呼出、搜索并粘贴</p>
+<p class="story-description" data-i18n="hero.lede">Windows 原生 WinUI 3 与 macOS 26 液态玻璃原生界面，内存从 GB 级降至约 100 MB；复制的文本、图片、链接、颜色与文件自动归类为清晰卡片，随时呼出、搜索并粘贴</p>
 <div data-story-actions="">
 <div class="hero-actions hero-downloads" data-hero-copy="">
 <a class="button button--dark" href="https://github.com/Loxonl/vPaste-desktop/releases" data-download="windows" target="_blank" rel="noreferrer">
@@ -722,6 +808,7 @@
 <img class="platform-icon" src="/assets/platforms/platform-macos.svg" width="24" height="24" alt="" decoding="async">
 <span data-i18n="action.downloadMac">macOS 下载</span>
 </a>
+<!-- TODO(v2.0.0-launch): update 115 cloud drive URL after uploading v2.0.0 packages -->
 <a class="button button--light hero-netdisk" href="https://115cdn.com/s/swl3sqe33ou?password=6666" data-netdisk="" target="_blank" rel="noreferrer">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M20 16.2A4.5 4.5 0 0 0 17.5 8H16a6 6 0 1 0-11.7 2.3A4 4 0 0 0 6 18">
@@ -739,18 +826,21 @@
 <span>
 <i class="status-dot status-dot--blue">
 </i>
-<span data-i18n="hero.platforms">Windows + macOS</span>
+<span data-i18n="hero.platforms">WinUI 3 + macOS 液态玻璃</span>
 </span>
 <span>
 <i class="status-dot status-dot--green">
 </i>
-<span data-i18n="hero.local">历史存于本机</span>
+<span data-i18n="hero.local">约 100 MB 内存 · 仅本机存储</span>
 </span>
 <span>
 <i class="status-dot status-dot--yellow">
 </i>
-<span data-i18n="hero.license">GPL-3.0 开源</span>
+<span data-i18n="hero.license">GPL-3.0 开源免费</span>
 </span>
+<button type="button" class="compat-trigger" data-open-compat="">
+<span data-i18n="hero.compatTrigger">系统要求 · 回退与 FAQ</span>
+</button>
 </div>
 </div>
 </section>
@@ -777,11 +867,11 @@
 <rect width="20" height="16" x="2" y="4" rx="2">
 </rect>
 </svg>
-<span class="" data-i18n="shortcut.kicker">从任意应用一键呼出</span>
+<span class="" data-i18n="shortcut.kicker">双端原生架构 · 一键呼出</span>
 </p>
 <h2 class="" data-i18n="shortcut.title">需要时，
 一键呼出</h2>
-<p class="story-description" data-i18n="shortcut.body">快捷呼出历史，选取内容粘贴回当前应用，用完再收起，多屏时跟随当前操作</p>
+<p class="story-description" data-i18n="shortcut.body">Windows 原生 WinUI 3 与 macOS 26 液态玻璃（macOS 11–15 平滑降级原生磨砂），支持全屏空间一键呼出、自动粘贴与多屏跟随</p>
 <div data-story-platforms="">
 <div class="platform-switch" role="group" aria-label="演示平台" data-i18n-aria="a11y.demoPlatform">
 <button type="button" data-platform-button="windows" aria-pressed="true">
@@ -791,6 +881,15 @@
 <button type="button" data-platform-button="macos" aria-pressed="false">
 <img class="platform-icon" src="/assets/platforms/platform-macos.svg" width="24" height="24" alt="" decoding="async">
 <span>macOS</span>
+</button>
+<button type="button" data-platform-button="compare" aria-pressed="false">
+<svg class="story-icon platform-compare-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="4" width="7" height="16" rx="1.5">
+</rect>
+<rect x="14" y="4" width="7" height="16" rx="1.5">
+</rect>
+</svg>
+<span data-i18n="platform.compare">双端对比</span>
 </button>
 </div>
 </div>
@@ -811,7 +910,7 @@
 <span class="" data-i18n="usecases.kicker">可视化剪贴历史</span>
 </p>
 <h2 class="" data-i18n="usecases.title">复制了什么，一眼就知道</h2>
-<p class="story-description" data-i18n="usecases.body">类型、时间、来源应用和内容预览都在卡片上，历史再多也能快速辨认和找回</p>
+<p class="story-description" data-i18n="usecases.body">类型、时间、来源应用与预览尽在卡片之上，双端原生重塑带来秒级响应、连续删除撤销与本地图片 OCR</p>
 </div>
 <nav class="feature-select" aria-label="Feature demonstrations">
 <button type="button" data-feature-jump="0" aria-controls="feature-example-0">
@@ -1051,7 +1150,7 @@
 </path>
 </svg>
 <h3 class="" data-i18n="usecases.history">持续记录复制历史</h3>
-<p class="" data-i18n="usecases.historyBody">每次复制自动保存，文本、图片、链接与文件按时间排列</p>
+<p class="" data-i18n="usecases.historyBody">按时间自动留存文本、图片、链接与文件，支持快速连续删除卡片与一键撤销</p>
 </figcaption>
 </figure>
 <figure class="feature-example" data-feature-example="1" id="feature-example-1">
@@ -1235,7 +1334,7 @@
 </path>
 </svg>
 <h3 class="" data-i18n="usecases.search">搜索历史记录</h3>
-<p class="" data-i18n="usecases.searchBody">输入正文、网页标题、文件路径或来源应用，查找对应记录</p>
+<p class="" data-i18n="usecases.searchBody">支持正文、网页标题、文件路径、来源应用及本地图片 OCR 文字毫秒级搜索</p>
 </figcaption>
 </figure>
 <figure class="feature-example" data-feature-example="4" id="feature-example-4">
@@ -1274,7 +1373,7 @@
 </path>
 </svg>
 <h3 class="" data-i18n="usecases.preview">粘贴前先预览</h3>
-<p class="" data-i18n="usecases.previewBody">按 Space 查看大图、链接与完整内容，确认后再粘贴</p>
+<p class="" data-i18n="usecases.previewBody">按 Space 预览大图、非阻塞链接与完整内容，辅助窗口按需启停用完即销</p>
 </figcaption>
 </figure>
 <figure class="feature-example" data-feature-example="5" id="feature-example-5">
@@ -1330,7 +1429,7 @@
 </path>
 </svg>
 <h3 class="" data-i18n="usecases.queue">粘贴队列</h3>
-<p class="" data-i18n="usecases.queueBody">邮箱、地址、邮编，按队列顺序用 Ctrl / ⌘ + V 逐项填表</p>
+<p class="" data-i18n="usecases.queueBody">双端原生队列高亮下一项、支持单项恢复，按顺序用 Ctrl / ⌘ + V 逐项填表</p>
 </figcaption>
 </figure>
 <figure class="feature-example" data-feature-example="6" id="feature-example-6">
@@ -1373,7 +1472,7 @@
 </path>
 </svg>
 <h3 class="" data-i18n="usecases.drag">跨应用拖拽</h3>
-<p class="" data-i18n="usecases.dragBody">文本、链接、图片与文件可拖入支持的应用，多文件也能一起拖出</p>
+<p class="" data-i18n="usecases.dragBody">文本、链接、图片与多文件可直接跨应用拖入，拖出卡片时面板自动隐藏不遮挡目标</p>
 </figcaption>
 </figure>
 </div>
@@ -1430,13 +1529,13 @@
 </path>
 </svg>
 <h3 class="" data-i18n="formats.image">图片</h3>
-<p class="" data-i18n="formats.imageBody">缩略图直接展示内容，可查看完整细节并导出复用</p>
+<p class="" data-i18n="formats.imageBody">缩略图直观呈现，支持阅读器缩放复制、本地 OCR 文字搜索与随时导出</p>
 <ul>
 <li>
-<span class="" data-i18n="formats.imageFeature1">完整图片预览</span>
+<span class="" data-i18n="formats.imageFeature1">缩放与完整预览</span>
 </li>
 <li>
-<span class="" data-i18n="formats.imageFeature2">分辨率与 GIF 识别</span>
+<span class="" data-i18n="formats.imageFeature2">本地 OCR 与 GIF 识别</span>
 </li>
 <li>
 <span class="" data-i18n="formats.imageFeature3">导出为图片文件</span>
@@ -1451,13 +1550,13 @@
 </path>
 </svg>
 <h3 class="" data-i18n="formats.link">链接</h3>
-<p class="" data-i18n="formats.linkBody">开启链接预览后，卡片自动补全网页标题与预览图</p>
+<p class="" data-i18n="formats.linkBody">开启非阻塞链接预览后，卡片自动补全网页标题与预览图，不卡顿主界面</p>
 <ul>
 <li>
-<span class="" data-i18n="formats.linkFeature1">标题与预览图</span>
+<span class="" data-i18n="formats.linkFeature1">非阻塞后台预览</span>
 </li>
 <li>
-<span class="" data-i18n="formats.linkFeature2">粘贴前查看页面</span>
+<span class="" data-i18n="formats.linkFeature2">标题与预览图</span>
 </li>
 <li>
 <span class="" data-i18n="formats.linkFeature3">标题和网址都可搜索</span>
@@ -1585,10 +1684,10 @@
 <circle cx="7" cy="7" r="3">
 </circle>
 </svg>
-<span class="" data-i18n="workflow.kicker">按你的习惯工作</span>
+<span class="" data-i18n="workflow.kicker">按你的习惯工作 · 轻量化架构</span>
 </p>
 <h2 class="" data-i18n="workflow.title">把 vPaste 调成顺手的样子</h2>
-<p class="story-description" data-i18n="workflow.body">主题、快捷键与历史管理，按习惯设置</p>
+<p class="story-description" data-i18n="workflow.body">原生主面板约 100 MB，仅设置与富媒体预览按需启用 WebView，用完即销</p>
 </div>
 <figure class="settings-sheet">
 <img width="1230" height="1080" data-product-image="settings-theme" data-i18n-alt="alt.settingsCapture" alt="vPaste 通用设置页，展开跟随系统、浅色模式和深色模式的主题菜单" decoding="async" loading="lazy" class="deferred-image">
@@ -1612,7 +1711,7 @@
 </svg>
 </span>
 <h3 data-i18n="settings.behavior">界面与行为</h3>
-<p data-i18n="settings.behaviorBody">外观可跟随系统或选择深浅主题，支持中文与英文界面</p>
+<p data-i18n="settings.behaviorBody">原生外观跟随深浅色，内置双语更新日志，设置与富媒体按需启停 WebView</p>
 </article>
 <article>
 <span>
@@ -1626,7 +1725,7 @@
 </svg>
 </span>
 <h3 data-i18n="settings.experience">剪贴板体验</h3>
-<p data-i18n="settings.experienceBody">显示链接标题与缩略图，记住上次的搜索、标签和滚动位置</p>
+<p data-i18n="settings.experienceBody">非阻塞链接预览、本地图片 OCR、连续删除撤销，并记住搜索与滚动位置</p>
 </article>
 <article>
 <span>
@@ -1642,7 +1741,7 @@
 </svg>
 </span>
 <h3 data-i18n="settings.data">数据与隐私</h3>
-<p data-i18n="settings.dataBody">自选存储目录，按时间清理旧记录，也能迁移完整历史</p>
+<p data-i18n="settings.dataBody">自选存储目录、按时间清理旧记录，或通过 .vphistory 完整迁移历史</p>
 </article>
 <article>
 <span>
@@ -1668,7 +1767,7 @@
 </svg>
 </span>
 <h3 data-i18n="settings.shortcuts">键盘工作流</h3>
-<p data-i18n="settings.shortcutsBody">自定义呼出快捷键，用键盘搜索、预览，并选择粘贴格式</p>
+<p data-i18n="settings.shortcutsBody">自定义呼出快捷键，用键盘搜索、预览、管理队列并选择原格式或纯文本粘贴</p>
 </article>
 </div>
 </div>
@@ -1729,7 +1828,7 @@
 <path d="M4 17h16">
 </path>
 </svg>
-<span class="" data-i18n="privacy.feature4">在 Windows 与 macOS 之间手动迁移历史</span>
+<span class="" data-i18n="privacy.feature4">通过 .vphistory 在 Windows 与 macOS 原生版间手动迁移历史</span>
 </li>
 <li>
 <svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -1738,7 +1837,7 @@
 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
 </path>
 </svg>
-<span class="" data-i18n="privacy.feature5">链接预览开启时才请求对应网页</span>
+<span class="" data-i18n="privacy.feature5">检查更新仅访问 vpaste.app/download/ 静态 JSON，无遥测</span>
 </li>
 </ul>
 </div>
@@ -1812,8 +1911,8 @@
 <small data-i18n="product.timeHoursLong">6 小时前</small>
 </span>
 <span class="vp-app-source vp-app-source--explorer">
-<img src="/assets/apps/explorer.webp" alt="" decoding="async">
-<em class="sr-only" data-i18n="product.explorer">文件资源管理器</em>
+<img src="/assets/apps/explorer.webp" data-icon-windows="/assets/apps/explorer.webp" data-icon-macos="/assets/apps/finder.svg" alt="" decoding="async">
+<em class="sr-only" data-i18n="product.explorer" data-platform-i18n-windows="product.explorer" data-platform-i18n-macos="product.finder">文件资源管理器</em>
 </span>
 </header>
 <div class="vp-clip-card__body">
@@ -1822,7 +1921,7 @@
 <img src="/assets/pdf.svg" alt="" decoding="async">
 <span>PDF</span>
 </div>
-<strong data-i18n="product.fileName">C:/Demo/vPaste Intro.pdf</strong>
+<strong data-i18n="product.fileName" data-platform-i18n-windows="product.fileName" data-platform-i18n-macos="product.fileNameMac">C:/Demo/vPaste Intro.pdf</strong>
 </div>
 </div>
 </article>
@@ -1893,11 +1992,46 @@
 </article>
 </div>
 <div class="local-pipeline" aria-hidden="true">
-<div class="local-device local-device--windows">
+<div class="local-device local-device--windows" data-compare-platform="windows" data-compare-src="/assets/product/compare-windows-zh.webp">
+<div class="local-device-head">
 <div class="local-device-icon">
 <img class="platform-icon" src="/assets/platforms/platform-windows.svg" width="48" height="48" alt="" decoding="async">
 </div>
+<div class="local-device-meta">
 <strong>Windows</strong>
+<span>WinUI 3 Fluent</span>
+</div>
+</div>
+<div class="local-device-preview" data-compare-media="">
+<div class="mini-native-panel mini-native-panel--windows mini-native-panel--compact">
+<div class="mini-native-bar">
+<i>
+</i>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<i>
+</i>
+</div>
+<div class="mini-native-cards">
+<span style="--card-accent:#0842d5">
+</span>
+<span style="--card-accent:#06c662">
+</span>
+<span style="--card-accent:#e84032">
+</span>
+<span style="--card-accent:#986100">
+</span>
+<span style="--card-accent:#9f2d1e">
+</span>
+<span style="--card-accent:#107c41">
+</span>
+</div>
+</div>
+</div>
 <span class="local-save-mark">
 <svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M20 6 9 17l-5-5">
@@ -1917,13 +2051,49 @@
 </path>
 </svg>
 <span data-i18n="demo.manualMigration">手动迁移</span>
+<small class="migration-archive" data-i18n="compare.archiveHint">.vphistory 归档包</small>
 <span class="migration-action" data-i18n="demo.transferAction">导出 → 导入</span>
 </div>
-<div class="local-device local-device--mac">
+<div class="local-device local-device--mac" data-compare-platform="macos" data-compare-src="/assets/product/compare-macos-zh.webp">
+<div class="local-device-head">
 <div class="local-device-icon">
 <img class="platform-icon" src="/assets/platforms/platform-macos.svg" width="48" height="48" alt="" decoding="async">
 </div>
+<div class="local-device-meta">
 <strong>macOS</strong>
+<span>Liquid Glass</span>
+</div>
+</div>
+<div class="local-device-preview" data-compare-media="">
+<div class="mini-native-panel mini-native-panel--macos mini-native-panel--compact">
+<div class="mini-native-bar">
+<i>
+</i>
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+<i>
+</i>
+</div>
+<div class="mini-native-cards">
+<span style="--card-accent:#0842d5">
+</span>
+<span style="--card-accent:#06c662">
+</span>
+<span style="--card-accent:#e84032">
+</span>
+<span style="--card-accent:#986100">
+</span>
+<span style="--card-accent:#9f2d1e">
+</span>
+<span style="--card-accent:#107c41">
+</span>
+</div>
+</div>
+</div>
 <span class="local-save-mark">
 <svg class="story-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
 <path d="M20 6 9 17l-5-5">
@@ -1959,6 +2129,7 @@
 </path>
 </svg>
 <span class="" data-i18n="source.kicker">开源，也让承诺可核验</span>
+<span class="version-pill version-pill--inline" data-release-version="">v2.0.0</span>
 </p>
 <h2 class="" data-i18n="final.title">剪贴捷径，一键即达</h2>
 </div>
@@ -2104,8 +2275,8 @@
 <small data-i18n="product.timeHoursLong">6 小时前</small>
 </span>
 <span class="vp-app-source vp-app-source--explorer">
-<img src="/assets/apps/explorer.webp" alt="" decoding="async">
-<em class="sr-only" data-i18n="product.explorer">文件资源管理器</em>
+<img src="/assets/apps/explorer.webp" data-icon-windows="/assets/apps/explorer.webp" data-icon-macos="/assets/apps/finder.svg" alt="" decoding="async">
+<em class="sr-only" data-i18n="product.explorer" data-platform-i18n-windows="product.explorer" data-platform-i18n-macos="product.finder">文件资源管理器</em>
 </span>
 </header>
 <div class="vp-clip-card__body">
@@ -2114,7 +2285,7 @@
 <img src="/assets/pdf.svg" alt="" decoding="async">
 <span>PDF</span>
 </div>
-<strong data-i18n="product.fileName">C:/Demo/vPaste Intro.pdf</strong>
+<strong data-i18n="product.fileName" data-platform-i18n-windows="product.fileName" data-platform-i18n-macos="product.fileNameMac">C:/Demo/vPaste Intro.pdf</strong>
 </div>
 </div>
 </article>
@@ -2190,7 +2361,14 @@
 <div class="closing-summary">
 <div class="closing-intro">
 <h3 class="" data-i18n="source.title">从代码到安全策略全程公开</h3>
-<p class="story-description" data-i18n="source.body">vPaste 采用 GPL-3.0 开源，Windows 与 macOS 桌面端代码、平台适配、发布记录和安全策略均可公开查阅</p>
+<p class="story-description" data-i18n="source.body">vPaste 采用 GPL-3.0 开源，无账号无遥测；检查更新仅访问 vpaste.app/download/ 静态 JSON</p>
+<div class="closing-links">
+<button type="button" class="closing-link-btn" data-open-compat="" data-i18n="action.compat">系统要求与 FAQ</button>
+<a href="https://github.com/Loxonl/vPaste-desktop/releases" target="_blank" rel="noreferrer" data-i18n="action.releases">GitHub Releases 与便携版</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/releases/tag/v1.7.0" target="_blank" rel="noreferrer" data-i18n="action.fallbackV17">v1.7.0 兜底版</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/LICENSE" target="_blank" rel="noreferrer" data-i18n="action.license">LICENSE</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="action.security">SECURITY.md</a>
+</div>
 </div>
 <div class="closing-actions">
 <div class="hero-actions" data-hero-copy="">
@@ -2205,6 +2383,7 @@
 </svg>
 <span data-i18n="action.download">下载 vPaste</span>
 </a>
+<!-- TODO(v2.0.0-launch): update 115 cloud drive URL after uploading v2.0.0 packages -->
 <a class="button button--light" href="https://115cdn.com/s/swl3sqe33ou?password=6666" data-netdisk="" target="_blank" rel="noreferrer">
 <span data-i18n="action.netdisk">免登录网盘下载</span>
 </a>
@@ -2222,6 +2401,45 @@
 </div>
 </div>
 </div>
+<details class="compat-inline">
+<summary data-i18n="compat.dialogTitle">vPaste v2.0 系统要求、回退兜底与 FAQ</summary>
+<div class="compat-grid">
+<section class="compat-card">
+<h4 data-i18n="compat.winTitle">Windows 系统要求与安全回退</h4>
+<ul>
+<li data-i18n="compat.winItem1">安装支持：Windows 10 1709+ 与 Windows 11（x64）。</li>
+<li data-i18n="compat.winItem2">默认原生 WinUI 3：需 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+。</li>
+<li data-i18n="compat.winItem3">自动回退与逃生舱：缺少运行时或旧版 Win10 自动安全回退至 WebView 主面板；随时可通过启动参数 --main-ui=webview 显式切换。</li>
+<li data-i18n="compat.winItem4">SmartScreen 提示：开源免费版 Windows 安装包暂未签名，首次安装可能出现「未知发布者」或 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可。</li>
+</ul>
+</section>
+<section class="compat-card">
+<h4 data-i18n="compat.macTitle">macOS 系统要求与原生质感</h4>
+<ul>
+<li data-i18n="compat.macItem1">支持系统：macOS 11.0+（Apple Silicon &amp; Intel 通用包，已签名并通过 Apple 公证）。</li>
+<li data-i18n="compat.macItem2">液态玻璃与平滑降级：macOS 26 自动呈现液态玻璃（Liquid Glass），macOS 11–15 平滑降级系统原生磨砂材质并完整适配「降低透明度」。</li>
+<li data-i18n="compat.macItem3">辅助功能权限：首次使用自动粘贴到其他应用时，需按引导在系统设置中授予辅助功能权限。</li>
+</ul>
+</section>
+<section class="compat-card">
+<h4 data-i18n="compat.fallbackTitle">上一稳定版 v1.7.0 兜底与便携版</h4>
+<p data-i18n="compat.fallbackBody">旧系统或受限环境可直接下载上一稳定版 v1.7.0，或在 GitHub Releases 获取 Windows Portable 便携版。</p>
+<p class="compat-note" data-i18n="compat.downgradeNote">Windows 降级提示：从 v2.0.0 回退安装 v1.7.0 前，请先在「应用和功能」中卸载当前 vPaste（本机剪贴板历史数据不会丢失），再运行 v1.7.0 安装包。</p>
+<div class="compat-card-links">
+<a href="https://github.com/Loxonl/vPaste-desktop/releases/tag/v1.7.0" target="_blank" rel="noreferrer" data-i18n="action.fallbackV17">v1.7.0 兜底版</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/releases" target="_blank" rel="noreferrer" data-i18n="action.releases">GitHub Releases 与便携版</a>
+</div>
+</section>
+<section class="compat-card">
+<h4 data-i18n="compat.transparencyTitle">开源透明与网络边界</h4>
+<p data-i18n="compat.transparencyBody">遵循 GPL-3.0 协议并公开安全策略。历史记录 100% 存于本机、无遥测；检查更新与内置更新日志仅访问 vpaste.app/download/ 静态 JSON，链接预览开启时才按需请求目标网页。</p>
+<div class="compat-card-links">
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/LICENSE" target="_blank" rel="noreferrer" data-i18n="action.license">LICENSE</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="action.security">SECURITY.md</a>
+</div>
+</section>
+</div>
+</details>
 </div>
 </section>
 </div>
@@ -2340,5 +2558,55 @@ not uploaded to a server">
 </div>
 </div>
 </main>
+<dialog class="compat-dialog" id="compat-dialog" aria-labelledby="compat-dialog-title">
+<div class="compat-dialog__inner">
+<div class="compat-dialog__header">
+<div>
+<div class="compat-dialog__title-row">
+<h2 id="compat-dialog-title" data-i18n="compat.dialogTitle">vPaste v2.0 系统要求、回退兜底与 FAQ</h2>
+<span class="version-pill version-pill--inline" data-release-version="">v2.0.0</span>
+</div>
+<p class="compat-dialog__sub" data-i18n="compat.dialogSub">Windows WinUI 3 + macOS AppKit 双端原生（日常内存约 100 MB；仅设置与富媒体/PDF/网页预览按需启用 WebView，用完即销）</p>
+</div>
+<button type="button" class="compat-dialog__close" data-close-compat="" data-i18n-aria="compat.close" aria-label="关闭">×</button>
+</div>
+<div class="compat-grid">
+<section class="compat-card">
+<h3 data-i18n="compat.winTitle">Windows 系统要求与安全回退</h3>
+<ul>
+<li data-i18n="compat.winItem1">安装支持：Windows 10 1709+ 与 Windows 11（x64）。</li>
+<li data-i18n="compat.winItem2">默认原生 WinUI 3：需 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+。</li>
+<li data-i18n="compat.winItem3">自动回退与逃生舱：缺少运行时或旧版 Win10 自动安全回退至 WebView 主面板；随时可通过启动参数 --main-ui=webview 显式切换。</li>
+<li data-i18n="compat.winItem4">SmartScreen 提示：开源免费版 Windows 安装包暂未签名，首次安装可能出现「未知发布者」或 SmartScreen 拦截，点击「更多信息 → 仍要运行」即可。</li>
+</ul>
+</section>
+<section class="compat-card">
+<h3 data-i18n="compat.macTitle">macOS 系统要求与原生质感</h3>
+<ul>
+<li data-i18n="compat.macItem1">支持系统：macOS 11.0+（Apple Silicon &amp; Intel 通用包，已签名并通过 Apple 公证）。</li>
+<li data-i18n="compat.macItem2">液态玻璃与平滑降级：macOS 26 自动呈现液态玻璃（Liquid Glass），macOS 11–15 平滑降级系统原生磨砂材质并完整适配「降低透明度」。</li>
+<li data-i18n="compat.macItem3">辅助功能权限：首次使用自动粘贴到其他应用时，需按引导在系统设置中授予辅助功能权限。</li>
+</ul>
+</section>
+<section class="compat-card">
+<h3 data-i18n="compat.fallbackTitle">上一稳定版 v1.7.0 兜底与便携版</h3>
+<p data-i18n="compat.fallbackBody">旧系统或受限环境可直接下载上一稳定版 v1.7.0，或在 GitHub Releases 获取 Windows Portable 便携版。</p>
+<p class="compat-note" data-i18n="compat.downgradeNote">Windows 降级提示：从 v2.0.0 回退安装 v1.7.0 前，请先在「应用和功能」中卸载当前 vPaste（本机剪贴板历史数据不会丢失），再运行 v1.7.0 安装包。</p>
+<div class="compat-card-links">
+<a href="https://github.com/Loxonl/vPaste-desktop/releases/tag/v1.7.0" target="_blank" rel="noreferrer" data-i18n="action.fallbackV17">v1.7.0 兜底版</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/releases" target="_blank" rel="noreferrer" data-i18n="action.releases">GitHub Releases 与便携版</a>
+</div>
+</section>
+<section class="compat-card">
+<h3 data-i18n="compat.transparencyTitle">开源透明与网络边界</h3>
+<p data-i18n="compat.transparencyBody">遵循 GPL-3.0 协议并公开安全策略。历史记录 100% 存于本机、无遥测；检查更新与内置更新日志仅访问 vpaste.app/download/ 静态 JSON，链接预览开启时才按需请求目标网页。</p>
+<div class="compat-card-links">
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/LICENSE" target="_blank" rel="noreferrer" data-i18n="action.license">LICENSE</a>
+<a href="https://github.com/Loxonl/vPaste-desktop/blob/main/SECURITY.md" target="_blank" rel="noreferrer" data-i18n="action.security">SECURITY.md</a>
+</div>
+</section>
+</div>
+</div>
+</dialog>
 </body>
 </html>
