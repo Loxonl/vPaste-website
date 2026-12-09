@@ -18,9 +18,18 @@ const root = path.resolve(__dirname, "..");
           .map(name => name.replace(/\.webp$/i, ""))
           .sort()
       : [];
+    // 构建时只读获取稳定版版本号用于 JSON-LD，读取失败时自动省略以避免硬编码
+    let releaseVersion = null;
+    try {
+      const manifestPath = path.join(root, "download/stable/latest.json");
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+      if (typeof manifest?.version === "string" && /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(manifest.version.trim())) {
+        releaseVersion = manifest.version.trim().replace(/^v/i, "");
+      }
+    } catch { /* 读取失败时省略 softwareVersion */ }
     for (const [language, route] of [["en", ""], ["en", "en"], ["zh", "zh"]]) {
       await page.setContent(template, { waitUntil: "domcontentloaded" });
-      const html = await page.evaluate(({ dictionary, language, route, productVariants }) => {
+      const html = await page.evaluate(({ dictionary, language, route, productVariants, releaseVersion }) => {
         const canonical = `https://vpaste.app/${route ? route + "/" : ""}`;
         document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
         document.documentElement.dataset.language = language;
@@ -62,26 +71,23 @@ const root = path.resolve(__dirname, "..");
         link("alternate", "https://vpaste.app/", "x-default");
         const schema = document.createElement("script");
         schema.type = "application/ld+json";
-        schema.textContent = JSON.stringify({
+        const applicationSchema = {
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           name: "vPaste",
-          softwareVersion: "2.0.0",
+          ...(releaseVersion ? { softwareVersion: releaseVersion } : {}),
           url: canonical,
           downloadUrl: "https://github.com/Loxonl/vPaste-desktop/releases",
           license: "https://www.gnu.org/licenses/gpl-3.0.html",
-          operatingSystem: "Windows 10 (1709+) / Windows 11 (x64, WinUI 3 with WebView fallback), macOS 11.0+ (Apple Silicon & Intel, Liquid Glass on macOS 26)",
+          operatingSystem: "Windows 10+, Windows 11, macOS 11+",
           applicationCategory: "UtilitiesApplication",
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           description: dictionary["meta.description"],
           inLanguage: document.documentElement.lang,
           image: "https://vpaste.app/assets/share-cover.jpg",
-        });
+        };
+        schema.textContent = JSON.stringify(applicationSchema);
         document.head.append(schema);
-        document.querySelectorAll("[data-compare-platform]").forEach(slot => {
-          const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
-          slot.dataset.compareSrc = `/assets/product/compare-${plat}-${language}.webp`;
-        });
         document.querySelector('link[rel="icon"]').href = "/assets/favicon.png";
         document.querySelectorAll("[data-language-button]").forEach(link => {
           link.removeAttribute("aria-pressed");
@@ -126,7 +132,7 @@ const root = path.resolve(__dirname, "..");
           image.classList.add("deferred-image");
         });
         return "<!doctype html>\n" + document.documentElement.outerHTML;
-      }, { dictionary: copy[language], language, route, productVariants });
+      }, { dictionary: copy[language], language, route, productVariants, releaseVersion });
       const directory = path.join(root, route);
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(path.join(directory, "index.html"), html.replace(/>\s*</g, ">\n<") + "\n");

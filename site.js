@@ -5,7 +5,6 @@
   const root = document.documentElement;
   const languageLinks = [...document.querySelectorAll("[data-language-button]")];
   const platformButtons = [...document.querySelectorAll("[data-platform-button]")];
-  const story = document.querySelector(".continuous-story");
   const desktop = document.querySelector("[data-platform-desktop]");
   const availableVariants = new Set(
     (root.dataset.productVariants || "").split(",").map(item => item.trim()).filter(Boolean)
@@ -50,47 +49,6 @@
 
   const loadProductImages = (scope) => scope.querySelectorAll("img[data-product-image]").forEach(applyProductImage);
   const updateProductImages = () => document.querySelectorAll("img[data-product-image][src]").forEach(applyProductImage);
-
-  // Sync dual-native comparison slots on demand so real 2.0 captures never bloat first-screen bytes.
-  const applyCompareSlot = (slot, loadNow = false) => {
-    const lang = root.dataset.language || "en";
-    const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
-    const key = `compare-${plat}-${lang}`;
-    const expectedSrc = `/assets/product/${key}.webp`;
-    slot.dataset.compareSrc = expectedSrc;
-    const media = slot.querySelector("[data-compare-media]");
-    if (!media) return;
-    const existing = media.querySelector("img.compare-capture-image");
-    if (!availableVariants.has(key)) {
-      if (existing) existing.remove();
-      media.classList.remove("has-compare-capture");
-      return;
-    }
-    if (!loadNow && !existing) return;
-    let img = existing;
-    if (!img) {
-      img = document.createElement("img");
-      img.className = "compare-capture-image";
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.alt = "";
-      media.append(img);
-    }
-    if (img.getAttribute("src") !== expectedSrc) img.src = expectedSrc;
-    media.classList.add("has-compare-capture");
-  };
-
-  const loadCompareImages = (scope = document) => {
-    if (!scope) return;
-    const slots = scope.matches?.("[data-compare-platform]")
-      ? [scope]
-      : [...scope.querySelectorAll("[data-compare-platform]")];
-    slots.forEach(slot => applyCompareSlot(slot, true));
-  };
-
-  const updateCompareSources = () => {
-    document.querySelectorAll("[data-compare-platform]").forEach(slot => applyCompareSlot(slot, false));
-  };
 
   const syncPlatformCardContent = (platform) => {
     const isMac = platform === "macos";
@@ -141,7 +99,6 @@
       link.href = `/${link.dataset.languageButton}/${location.search}${location.hash}`;
     });
     updateProductImages();
-    updateCompareSources();
     document.dispatchEvent(new Event("vpaste:language"));
   };
 
@@ -162,38 +119,16 @@
   }
   setLanguage(preferred);
 
-  const setExperienceMode = (mode) => {
-    const nextMode = mode === "compare" ? "compare" : "single";
-    if (story) story.dataset.experienceMode = nextMode;
-    if (desktop) desktop.dataset.experienceMode = nextMode;
-    const compareStage = desktop?.querySelector(".desktop-compare-stage");
-    if (compareStage) compareStage.setAttribute("aria-hidden", String(nextMode !== "compare"));
-    if (nextMode === "compare") {
-      loadCompareImages(desktop);
-      platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === "compare")));
-    } else {
-      const activePlatform = root.dataset.platform === "macos" ? "macos" : "windows";
-      platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === activePlatform)));
-    }
-    document.dispatchEvent(new CustomEvent("vpaste:platform", { detail: { platform: root.dataset.platform, mode: nextMode } }));
-  };
-
   const setPlatform = (platform, animate = true) => {
-    if (platform === "compare") {
-      setExperienceMode("compare");
-      if (animate && desktop && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.fromTo(desktop, { scale: .992, autoAlpha: .82 }, { scale: 1, autoAlpha: 1, duration: .36, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity,visibility" });
-      }
-      return;
-    }
     const next = platform === "macos" ? "macos" : "windows";
     root.dataset.platform = next;
     document.querySelectorAll("[data-platform-shortcut]").forEach(element => { element.textContent = next === "macos" ? "Option + V" : "Alt + V"; });
     document.querySelectorAll("[data-platform-modifier]").forEach(element => { element.textContent = next === "macos" ? "⌘" : "Ctrl"; });
+    platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === next)));
     syncPlatformCardContent(next);
     syncPrimaryDownloadButtons(next);
     updateProductImages();
-    setExperienceMode("single");
+    document.dispatchEvent(new CustomEvent("vpaste:platform", { detail: { platform: next } }));
     if (animate && desktop && window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.fromTo(desktop, { scale: .992, autoAlpha: .76 }, { scale: 1, autoAlpha: 1, duration: .42, ease: "power2.out", overwrite: "auto", clearProps: "transform,opacity,visibility" });
     }
@@ -231,16 +166,10 @@
 
   const downloadPlatform = /windows|win32|win64/i.test(reported + ua) ? "windows" : !touchMac && /macos|macintosh|macintel|mac os x/i.test(reported + ua) ? "macos" : null;
   const downloadLinks = [...document.querySelectorAll("[data-download]")];
-  const versionNodes = [...document.querySelectorAll("[data-release-version]")];
-  if (downloadLinks.length || versionNodes.length) {
+  if (downloadLinks.length) {
     fetch("/download/stable/latest.json", { cache: "no-cache" })
       .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-      .then(({ version, platforms = {}, downloads = {} }) => {
-        if (typeof version === "string" && /^[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$/.test(version.trim())) {
-          const formatted = `v${version.trim().replace(/^v/i, "")}`;
-          versionNodes.forEach(node => { node.textContent = formatted; });
-          root.dataset.releaseVersion = formatted;
-        }
+      .then(({ platforms = {}, downloads = {} }) => {
         const winUrl = isSafeReleaseDownload(downloads?.windows || platforms["windows-x86_64"]?.url, /\.exe$/i)
           ? (downloads?.windows || platforms["windows-x86_64"]?.url)
           : null;
@@ -262,31 +191,7 @@
           translate(link);
         });
       })
-      .catch(() => { /* Keep the Releases page link and default version placeholder. */ });
-  }
-
-  // Lightweight requirements / fallback / FAQ modal dialog.
-  const compatDialog = document.getElementById("compat-dialog");
-  const openCompatDialog = () => {
-    if (!compatDialog) return;
-    root.dataset.dialogOpen = "true";
-    if (typeof compatDialog.showModal === "function") {
-      if (!compatDialog.open) compatDialog.showModal();
-    } else {
-      compatDialog.setAttribute("open", "");
-    }
-  };
-  const closeCompatDialog = () => {
-    if (!compatDialog) return;
-    if (typeof compatDialog.close === "function" && compatDialog.open) compatDialog.close();
-    else compatDialog.removeAttribute("open");
-    delete root.dataset.dialogOpen;
-  };
-  if (compatDialog) {
-    document.querySelectorAll("[data-open-compat]").forEach(button => button.addEventListener("click", openCompatDialog));
-    compatDialog.querySelectorAll("[data-close-compat]").forEach(button => button.addEventListener("click", closeCompatDialog));
-    compatDialog.addEventListener("click", event => { if (event.target === compatDialog) closeCompatDialog(); });
-    compatDialog.addEventListener("close", () => { delete root.dataset.dialogOpen; });
+      .catch(() => { /* Keep the Releases page link. */ });
   }
 
   const readingDesktop = document.querySelector("[data-platform-desktop]");
@@ -306,10 +211,9 @@
   const imageObserver = new IntersectionObserver(entries => entries.forEach(entry => {
     if (entry.isIntersecting && !document.body.classList.contains("story-motion")) {
       loadProductImages(entry.target);
-      loadCompareImages(entry.target);
     }
   }), { rootMargin: "250px" });
-  document.querySelectorAll(".settings-sheet, .feature-art:has([data-product-image]), .local-pipeline").forEach(element => imageObserver.observe(element));
+  document.querySelectorAll(".settings-sheet, .feature-art:has([data-product-image])").forEach(element => imageObserver.observe(element));
   document.querySelectorAll("[data-feature-jump]").forEach(button => button.addEventListener("click", () => {
     if (!document.body.classList.contains("story-motion")) {
       document.getElementById(button.getAttribute("aria-controls")).scrollIntoView({ behavior: "auto", block: "center" });
@@ -318,14 +222,10 @@
   window.vpasteSite = {
     translate,
     loadProductImages,
-    loadCompareImages,
     productSource,
     resolveProductSource,
     resolveMacDownloadUrl,
     setPlatform,
-    setExperienceMode,
-    openCompatDialog,
-    closeCompatDialog,
   };
   root.dataset.enhanced = "true";
 })();

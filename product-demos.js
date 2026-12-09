@@ -8,8 +8,8 @@ const pressDemoKey = (timeline, key, at) => {
 window.createRecallLoop = ({ actor, desktop }) => {
   let loop;
   const context = gsap.context(() => {
-    // Clip at the real screen's bottom, not at an imaginary inset inside the desktop.
-    gsap.set(actor, { clipPath: "inset(-12px -12px 0 -12px)" });
+    // 使用 overflow: clip 裁切底部滑出，绝不用 clip-path 创建 Backdrop Root 阻断毛玻璃穿透
+    gsap.set(actor, { overflow: "clip" });
     const content = actor.querySelector(".app-content");
     const key = desktop.querySelector("kbd");
     loop = gsap.timeline({ repeat: -1, repeatDelay: .35 });

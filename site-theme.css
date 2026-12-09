@@ -146,10 +146,6 @@ body:not(.story-motion) .feature-art { border-radius: 20px; }
 .reconstructed-site .intro-heading .hero-netdisk { max-width: 100%; min-height: calc(46px / var(--copy-scale, 1)); border-color: var(--line-strong); background: var(--palette-plate); color: var(--blue-deep); font-weight: 550; text-align: center; }
 .hero-downloads .hero-netdisk svg { width: 20px; height: 20px; flex-shrink: 0; }
 .intro-heading .hero-netdisk:hover { background: var(--surface); }
-.version-pill { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--blue-deep); font: 600 .92em/1.3 var(--mono); letter-spacing: .02em; text-transform: none; }
-.version-pill--inline { margin-left: 6px; }
-.compat-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--blue-deep); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
-.compat-trigger:hover { background: var(--palette-plate); border-color: var(--blue); color: var(--ink); }
 @media (max-width: 700px) {
   .reconstructed-site .intro-heading .hero-downloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-downloads .hero-netdisk { grid-column: 1 / -1; }
@@ -157,8 +153,7 @@ body:not(.story-motion) .feature-art { border-radius: 20px; }
 .story-motion .intro-colophon { top: 752px; left: 132px; width: 1176px; }
 .story-motion .chapter-copy--desktop .chapter-heading { top: 96px; left: 78px; width: 416px; }
 .story-motion .chapter-copy--desktop .platform-switch { display: inline-flex; flex-wrap: nowrap; max-width: 100%; }
-.story-motion .chapter-copy--desktop .platform-switch button { min-width: 0; padding-inline: 12px; gap: 7px; white-space: nowrap; }
-.platform-compare-icon { width: 18px; height: 18px; flex-shrink: 0; }
+.story-motion .chapter-copy--desktop .platform-switch button { min-width: 0; padding-inline: 14px; gap: 8px; white-space: nowrap; }
 .story-motion .chapter-copy--desktop h2 { font-size: 52px; }
 html[lang="en"] .story-motion .chapter-copy--desktop h2 { font-size: 44px; }
 .story-motion .chapter-copy--settings .chapter-heading { top: 56px; }
@@ -231,543 +226,315 @@ body:not(.story-motion) .local-reading-cards { display: grid; grid-template-colu
 }
 
 /* ==========================================================================
-   v2.0 Dual-Native Platform Visual Tokens (WinUI 3 Fluent vs macOS 26 Liquid Glass)
+   第 1 幕首屏深色极光陈列衬底（Ambient Stage）
    ========================================================================== */
-html[data-platform="windows"] .vp-app-window {
-  background: linear-gradient(180deg, rgba(247, 250, 254, 0.92), rgba(235, 241, 248, 0.94));
-  backdrop-filter: blur(20px) saturate(1.22);
-  -webkit-backdrop-filter: blur(20px) saturate(1.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 0 0 1px rgba(22, 58, 112, 0.1);
+.hero-ambient-stage {
+  display: none;
+}
+.story-motion .hero-ambient-stage {
+  display: block;
+  position: absolute;
+  left: 108px;
+  top: 408px;
+  width: 1224px;
+  height: 326px;
+  z-index: 12;
+  border-radius: 28px;
+  pointer-events: none;
+  overflow: hidden;
+  box-shadow: 0 34px 66px -28px rgba(10, 22, 54, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: background 380ms ease;
+}
+.story-motion .hero-ambient-stage::before,
+.story-motion .hero-ambient-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Windows 首屏衬底：深午夜靛蓝 + 青蓝/电光蓝/紫靛丝绸折光 */
+html[data-platform="windows"] .story-motion .hero-ambient-stage {
+  background:
+    radial-gradient(62% 115% at 14% 78%, rgba(14, 211, 245, 0.72) 0%, rgba(14, 165, 233, 0.22) 45%, transparent 72%),
+    radial-gradient(58% 120% at 52% 24%, rgba(59, 130, 246, 0.72) 0%, rgba(37, 99, 235, 0.25) 48%, transparent 74%),
+    radial-gradient(60% 115% at 88% 72%, rgba(139, 92, 246, 0.74) 0%, rgba(79, 70, 229, 0.26) 46%, transparent 72%),
+    linear-gradient(135deg, #061026 0%, #0c1f4a 48%, #10153a 100%);
+}
+html[data-platform="windows"] .story-motion .hero-ambient-stage::before {
+  background: linear-gradient(108deg, transparent 8%, rgba(125, 211, 252, 0.24) 28%, rgba(59, 130, 246, 0.08) 46%, rgba(167, 139, 250, 0.28) 72%, transparent 92%);
+  transform: skewY(-5deg) scale(1.1);
+}
+html[data-platform="windows"] .story-motion .hero-ambient-stage::after {
+  background: radial-gradient(85% 42% at 50% 0%, rgba(186, 230, 253, 0.22) 0%, transparent 72%);
+}
+/* macOS 首屏衬底：深暮紫夜空 + 青碧/紫罗兰/珊瑚玫瑰/琥珀金极光曲线 */
+html[data-platform="macos"] .story-motion .hero-ambient-stage {
+  background:
+    radial-gradient(54% 125% at 10% 74%, rgba(20, 212, 224, 0.78) 0%, rgba(14, 165, 233, 0.26) 46%, transparent 72%),
+    radial-gradient(54% 125% at 40% 34%, rgba(192, 38, 211, 0.74) 0%, rgba(124, 58, 237, 0.28) 48%, transparent 74%),
+    radial-gradient(52% 125% at 70% 78%, rgba(244, 63, 94, 0.78) 0%, rgba(225, 29, 72, 0.26) 48%, transparent 72%),
+    radial-gradient(50% 120% at 94% 28%, rgba(251, 191, 36, 0.78) 0%, rgba(249, 115, 22, 0.28) 48%, transparent 72%),
+    linear-gradient(135deg, #0b0a22 0%, #1a113b 52%, #24102c 100%);
+}
+html[data-platform="macos"] .story-motion .hero-ambient-stage::before {
+  background: linear-gradient(104deg, rgba(103, 232, 249, 0.18) 0%, rgba(232, 121, 249, 0.26) 38%, rgba(251, 113, 133, 0.24) 68%, rgba(253, 224, 71, 0.24) 100%);
+  clip-path: polygon(0 46%, 100% 18%, 100% 62%, 0 92%);
+  filter: blur(18px);
+}
+html[data-platform="macos"] .story-motion .hero-ambient-stage::after {
+  background: radial-gradient(85% 42% at 50% 0%, rgba(245, 208, 254, 0.22) 0%, transparent 72%);
+}
+/* 阅读模式首屏主面板同步带柔和深色衬底 */
+body:not(.story-motion) .story-world > .app-actor {
+  padding: 22px;
+  border-radius: 24px;
+  background:
+    radial-gradient(60% 115% at 15% 78%, rgba(14, 211, 245, 0.62) 0%, transparent 72%),
+    radial-gradient(60% 115% at 86% 72%, rgba(139, 92, 246, 0.64) 0%, transparent 72%),
+    linear-gradient(135deg, #071228 0%, #0e224e 52%, #11163b 100%);
+}
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor {
+  background:
+    radial-gradient(54% 120% at 12% 74%, rgba(20, 212, 224, 0.72) 0%, transparent 72%),
+    radial-gradient(54% 120% at 46% 32%, rgba(192, 38, 211, 0.68) 0%, transparent 74%),
+    radial-gradient(52% 120% at 88% 68%, rgba(251, 146, 60, 0.72) 0%, transparent 72%),
+    linear-gradient(135deg, #0b0a22 0%, #1a113b 52%, #24102c 100%);
+}
+
+/* ==========================================================================
+   第 2 幕深色桌面控件（Windows 深色半透任务栏 / macOS 深色玻璃菜单栏与 Dock）
+   ========================================================================== */
+.desktop-holder .shortcut-desktop {
+  border-color: #1a2944;
+  background: #0a1428;
+  box-shadow: 0 36px 72px -30px rgba(8, 18, 42, 0.56);
+}
+.desktop-holder .desktop-platform--windows { background: #071124; }
+.desktop-holder .desktop-platform--macos { background: #0f0b24; }
+.desktop-holder .windows-taskbar {
+  background: rgba(12, 20, 38, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.desktop-holder .windows-taskbar b {
+  color: rgba(240, 246, 255, 0.92);
+}
+.desktop-holder .mac-menu {
+  background: rgba(12, 10, 28, 0.44);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.94);
+}
+.desktop-holder .mac-dock {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+.desktop-holder .desktop-shortcut-mark .demo-key {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(147, 197, 253, 0.85);
+  color: #164cc4;
+  box-shadow: 0 3px 0 rgba(59, 130, 246, 0.55), 0 10px 26px rgba(4, 12, 32, 0.45);
+}
+
+/* ==========================================================================
+   双端原生产品面板皮肤（清空外壳实心底色，单层精准承载 Acrylic 与 Liquid Glass）
+   ========================================================================== */
+html[data-platform] .story-product.vp-product-surface,
+html[data-platform] .reading-product.vp-product-surface {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+/* 将 + 钮置为紧跟 Tab 栏且把右侧队列/设置图标推向最右端 */
+.vp-product-surface .vp-app-tabs {
+  flex: 0 1 auto;
+}
+.vp-product-surface .vp-app-tab-add {
+  margin-right: auto;
+}
+
+/* --- Windows: WinUI 3 Acrylic 通透亚克力磨砂皮肤 --- */
+html[data-platform="windows"] .story-product .vp-app-window,
+html[data-platform="windows"] .reading-product .vp-app-window {
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(244, 248, 255, 0.84) 0%, rgba(232, 240, 251, 0.80) 100%);
+  backdrop-filter: blur(26px) saturate(1.5) brightness(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5) brightness(1.06);
+  box-shadow: 0 28px 54px -22px rgba(10, 24, 52, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 0 0 1px rgba(22, 58, 112, 0.14);
+}
+/* Windows 在深色背景舞台（第 1 幕首屏衬底、第 2 幕深色壁纸及阅读模式桌面窗）强化亚克力透色层次 */
+html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-window,
+html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-window,
+html[data-platform="windows"] .desktop-reading-window .vp-app-window {
+  background: linear-gradient(180deg, rgba(232, 242, 255, 0.40) 0%, rgba(206, 226, 252, 0.30) 100%);
+  backdrop-filter: blur(24px) saturate(1.75) brightness(1.06);
+  -webkit-backdrop-filter: blur(24px) saturate(1.75) brightness(1.06);
+  box-shadow: 0 28px 56px -20px rgba(4, 12, 32, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.80), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
 }
 html[data-platform="windows"] .vp-app-bar {
-  background: rgba(255, 255, 255, 0.62);
-  border-bottom-color: rgba(22, 58, 112, 0.12);
+  background: rgba(255, 255, 255, 0.58);
+  border-bottom: 1px solid rgba(22, 58, 112, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-bar,
+html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-bar,
+html[data-platform="windows"] .desktop-reading-window .vp-app-bar {
+  background: rgba(246, 250, 255, 0.54);
+  border-bottom-color: rgba(255, 255, 255, 0.36);
+}
+html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab,
+html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab,
+html[data-platform="windows"] .desktop-reading-window .vp-app-tab {
+  color: rgba(16, 36, 68, 0.84);
+}
+html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab.is-active,
+html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab.is-active,
+html[data-platform="windows"] .desktop-reading-window .vp-app-tab.is-active {
+  color: #164cc4;
 }
 html[data-platform="windows"] .vp-clip-card {
   border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(15, 28, 46, 0.12), inset 0 0 0 1px rgba(22, 58, 112, 0.09);
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 10px 22px rgba(10, 22, 46, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
+/* --- macOS 26: Liquid Glass 液态玻璃悬浮胶囊皮肤 --- */
 html[data-platform="macos"] .story-product.vp-product-surface,
 html[data-platform="macos"] .reading-product.vp-product-surface {
-  background: rgba(236, 244, 254, 0.44);
-  border-color: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 36px 68px -24px rgba(18, 46, 86, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
 }
-html[data-platform="macos"] .vp-app-window {
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 244, 255, 0.56) 52%, rgba(224, 237, 252, 0.64) 100%);
-  backdrop-filter: blur(28px) saturate(1.72);
-  -webkit-backdrop-filter: blur(28px) saturate(1.72);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.64);
+html[data-platform="macos"] .story-product .vp-app-window,
+html[data-platform="macos"] .reading-product .vp-app-window {
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(246, 250, 255, 0.82) 0%, rgba(232, 242, 255, 0.72) 100%);
+  backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
+  -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
+  box-shadow: 0 28px 58px -20px rgba(18, 42, 84, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(166, 191, 229, 0.58);
 }
+/* macOS 在深色极光舞台（第 1 幕首屏衬底、第 2 幕深色壁纸及阅读模式桌面窗）：极致通透液态玻璃 + 镜面高光边 */
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-window,
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-window,
+html[data-platform="macos"] .desktop-reading-window .vp-app-window {
+  background: linear-gradient(158deg, rgba(255, 255, 255, 0.18) 0%, rgba(222, 234, 255, 0.10) 48%, rgba(255, 234, 244, 0.14) 100%);
+  backdrop-filter: blur(22px) saturate(2.15) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(2.15) brightness(1.06);
+  box-shadow: 0 34px 68px -18px rgba(6, 6, 24, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.44);
+}
+/* 第 2 幕停靠桌面底框时底角自然契合屏幕边框 */
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product.vp-product-surface,
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-window,
+html[data-platform="macos"] .desktop-reading-window .reading-product.vp-product-surface,
+html[data-platform="macos"] .desktop-reading-window .vp-app-window {
+  border-radius: 22px 22px 14px 14px;
+}
+/* macOS 26 顶栏：去通栏底线，独立悬浮液态玻璃胶囊控件（不在内层嵌套 backdrop-filter 以保持原始 offsetLeft 坐标系） */
 html[data-platform="macos"] .vp-app-bar {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(244, 249, 255, 0.42));
-  border-bottom-color: rgba(255, 255, 255, 0.58);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 18px rgba(24, 58, 108, 0.07);
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+  padding: 8px 18px 2px;
+  gap: 10px;
 }
-html[data-platform="macos"] .vp-app-icon-button {
-  background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 16px rgba(22, 56, 104, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+html[data-platform="macos"] .vp-app-icon-button,
+html[data-platform="macos"] .vp-app-tab-add {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  flex: 0 0 32px;
+  border-radius: 999px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.88), rgba(240, 246, 255, 0.68));
+  box-shadow: 0 5px 14px rgba(18, 44, 86, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 0 0 1px rgba(190, 212, 242, 0.65);
+  color: #1d355e;
+}
+html[data-platform="macos"] .vp-app-tabs {
+  height: 32px;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(238, 245, 255, 0.62));
+  box-shadow: 0 5px 14px rgba(18, 44, 86, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(190, 212, 242, 0.62);
+}
+html[data-platform="macos"] .vp-app-tab {
+  height: 26px;
+  min-width: 50px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  color: rgba(24, 46, 82, 0.78);
+  font-size: 12.5px;
+}
+html[data-platform="macos"] .vp-app-tab::after {
+  display: none;
+}
+html[data-platform="macos"] .vp-app-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.86));
+  color: #164cc4;
+  box-shadow: 0 2px 8px rgba(18, 44, 86, 0.14), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+/* 深色极光背景上的 macOS 26 胶囊：真机级深透液态玻璃阻尼 + 镜面银白内描边 + 高对比纯白文字 */
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product :is(.vp-app-icon-button, .vp-app-tab-add),
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor :is(.vp-app-icon-button, .vp-app-tab-add),
+html[data-platform="macos"] .desktop-reading-window :is(.vp-app-icon-button, .vp-app-tab-add) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(18, 22, 46, 0.30));
+  box-shadow: 0 6px 16px rgba(6, 8, 26, 0.32), inset 0 1.2px 0 rgba(255, 255, 255, 0.82), inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  color: rgba(255, 255, 255, 0.96);
+}
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tabs,
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tabs,
+html[data-platform="macos"] .desktop-reading-window .vp-app-tabs {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(16, 20, 44, 0.32));
+  box-shadow: 0 6px 16px rgba(6, 8, 26, 0.28), inset 0 1.2px 0 rgba(255, 255, 255, 0.80), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab,
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab,
+html[data-platform="macos"] .desktop-reading-window .vp-app-tab {
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 2px rgba(8, 10, 28, 0.42);
+}
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab svg,
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab svg,
+html[data-platform="macos"] .desktop-reading-window .vp-app-tab svg {
+  color: rgba(255, 255, 255, 0.96);
+}
+html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab.is-active,
+html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab.is-active,
+html[data-platform="macos"] .desktop-reading-window .vp-app-tab.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.20));
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(6, 8, 28, 0.26), inset 0 1.2px 0 rgba(255, 255, 255, 0.94), inset 0 0 0 1px rgba(255, 255, 255, 0.46);
+}
+/* macOS 模式下第 3 幕分类演示使用液态玻璃药丸高亮，并保留隐形指示器对齐几何 */
+html[data-platform="macos"] .app-actor[data-demo="categories"] .demo-tab-indicator {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.is-active {
+  background: transparent;
+  box-shadow: none;
+  color: rgba(24, 46, 82, 0.72);
+}
+html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.demo-tab-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.86));
+  color: #164cc4;
+  box-shadow: 0 2px 8px rgba(18, 44, 86, 0.14), inset 0 1px 0 #ffffff;
 }
 html[data-platform="macos"] .vp-clip-card {
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.84);
-  box-shadow: 0 14px 28px rgba(18, 44, 82, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px rgba(8, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.56);
+}
+html[data-platform="macos"] .vp-clip-card__body {
+  background: rgba(255, 255, 255, 0.90);
 }
 
-/* ==========================================================================
-   Chapter 1: Dual-Native Compare Mode inside Shortcut Desktop
-   ========================================================================== */
-.continuous-story[data-chapter="1"][data-experience-mode="compare"] .app-actor {
-  opacity: 0 !important;
-  visibility: hidden;
-  pointer-events: none;
-}
-.desktop-compare-stage {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  padding: 24px 26px 18px;
-  grid-template-rows: 1fr 1fr auto;
-  gap: 14px;
-  background: linear-gradient(150deg, #e7f0fb 0%, #f5f9ff 52%, #e6f2fa 100%);
-}
-.shortcut-desktop[data-experience-mode="compare"] .desktop-platform,
-.shortcut-desktop[data-experience-mode="compare"] .desktop-copy,
-.shortcut-desktop[data-experience-mode="compare"] .desktop-reading-window {
-  display: none !important;
-}
-.shortcut-desktop[data-experience-mode="compare"] .desktop-compare-stage {
-  display: grid;
-}
-.compare-pane {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  border: 1px solid rgba(47, 111, 224, 0.18);
-  min-height: 0;
-}
-.compare-pane--windows {
-  background: linear-gradient(160deg, rgba(244, 248, 254, 0.96), rgba(227, 237, 250, 0.92));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 22px -14px rgba(22, 58, 112, 0.28);
-}
-.compare-pane--macos {
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(225, 239, 255, 0.62));
-  border-color: rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), 0 14px 28px -16px rgba(22, 58, 112, 0.32);
-}
-.compare-pane__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.compare-pane__os {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 14px;
-}
-.compare-pane__os .platform-icon {
-  width: 20px;
-  height: 20px;
-}
-.compare-pane__key {
-  padding: 3px 9px;
-  border-radius: 7px;
-  border: 1px solid var(--line-strong);
-  background: #fff;
-  color: var(--blue-deep);
-  font: 600 12px/1.2 var(--mono);
-}
-.compare-pane__meta {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.35;
-}
-.compare-pane__frame {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: stretch;
-}
-.compare-pane__frame.has-compare-capture {
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  border: 1px solid rgba(22, 58, 112, 0.12);
-  background: rgba(255, 255, 255, 0.65);
-  overflow: hidden;
-}
-.compare-pane--macos .compare-pane__frame.has-compare-capture {
-  border-color: rgba(255, 255, 255, 0.88);
-  background: rgba(255, 255, 255, 0.42);
-}
-.compare-pane__frame.has-compare-capture .mini-native-panel,
-.local-device-preview.has-compare-capture .mini-native-panel {
-  display: none;
-}
-.compare-capture-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 9px;
-}
-.local-device-preview.has-compare-capture {
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(22, 58, 112, 0.12);
-  background: #f8fbff;
-  box-shadow: 0 6px 16px -10px rgba(15, 28, 46, 0.25);
-}
-.local-device--mac .local-device-preview.has-compare-capture {
-  border-color: rgba(255, 255, 255, 0.92);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 18px -12px rgba(22, 58, 112, 0.3);
-}
-.local-device-preview .compare-capture-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1560 / 268;
-  object-fit: cover;
-  object-position: left center;
-  border-radius: 0;
-}
-.mini-native-panel {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 7px;
-  padding: 8px 10px;
-  border-radius: 11px;
-}
-.mini-native-panel--windows {
-  background: rgba(247, 250, 254, 0.94);
-  border: 1px solid rgba(22, 58, 112, 0.14);
-  border-radius: 9px;
-}
-.mini-native-panel--macos {
-  background: linear-gradient(170deg, rgba(255, 255, 255, 0.82), rgba(232, 243, 255, 0.65));
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 #fff, 0 8px 18px -12px rgba(22, 58, 112, 0.35);
-}
-.mini-native-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.mini-native-bar i {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(47, 111, 224, 0.18);
-  flex: 0 0 auto;
-}
-.mini-native-bar span {
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(22, 58, 112, 0.14);
-  width: 44px;
-}
-.mini-native-bar span:first-of-type {
-  background: rgba(47, 111, 224, 0.72);
-  width: 52px;
-}
-.mini-native-bar i:last-child {
-  margin-left: auto;
-}
-.mini-native-cards {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-  flex: 1;
-  min-height: 54px;
-}
-.mini-native-cards span {
-  position: relative;
-  border-radius: 7px;
-  background: #fff;
-  border: 1px solid rgba(22, 58, 112, 0.1);
-  overflow: hidden;
-  box-shadow: 0 4px 10px -6px rgba(15, 28, 46, 0.25);
-}
-.mini-native-panel--macos .mini-native-cards span {
-  border-radius: 9px;
-  border-color: rgba(255, 255, 255, 0.85);
-}
-.mini-native-cards span::before {
-  content: "";
-  display: block;
-  height: 14px;
-  background: var(--card-accent, #2f6fe0);
-}
-.mini-native-foot {
-  font: 500 11px/1.2 var(--mono);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.compare-stage-note {
-  margin: 0;
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* ==========================================================================
-   Chapter 5: Dual-Native Side-by-Side Comparison inside Local Migration Stage
-   ========================================================================== */
-.story-motion .data-visual {
-  top: 468px;
-  left: 95px;
-  width: 790px;
-}
-.local-pipeline {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 156px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  padding: 4px 0 8px;
-}
-.local-device {
-  width: 100%;
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  text-align: left;
-  box-shadow: 0 14px 28px -20px rgba(22, 58, 112, 0.34);
-}
-.local-device--windows {
-  background: linear-gradient(165deg, #f8fbff 0%, #ebf2fc 100%);
-  border-radius: 12px;
-}
-.local-device--mac {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 242, 255, 0.86) 100%);
-  border-color: rgba(166, 191, 229, 0.95);
-  border-radius: 18px;
-  box-shadow: inset 0 1px 0 #fff, 0 16px 32px -20px rgba(22, 58, 112, 0.38);
-}
-.local-device-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.local-device-icon {
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  border-radius: 12px;
-  flex: 0 0 44px;
-}
-.local-device-icon .platform-icon {
-  width: 24px;
-  height: 24px;
-}
-.local-device--mac .platform-icon {
-  width: 28px;
-  height: 28px;
-}
-.local-device-meta {
-  display: grid;
-  gap: 1px;
-  min-width: 0;
-}
-.local-device-meta strong {
-  font-weight: 700;
-  color: var(--ink);
-}
-.local-device-meta span {
-  font: 500 11px/1.2 var(--mono);
-  color: var(--blue-deep);
-}
-.local-device-preview .mini-native-panel--compact {
-  padding: 7px 8px;
-  gap: 6px;
-}
-.local-device-preview .mini-native-cards {
-  min-height: 42px;
-  gap: 4px;
-}
-.local-device-preview .mini-native-cards span::before {
-  height: 11px;
-}
-.local-save-mark {
-  right: 10px;
-  top: 10px;
-}
-.migration-path {
-  position: static;
-  transform: none;
-  text-align: center;
-}
-.migration-path > .story-icon {
-  width: 84px;
-  height: 22px;
-  margin-bottom: 8px;
-}
-.migration-archive {
-  display: block;
-  margin-top: 2px;
-  font: 500 11px/1.3 var(--mono);
-  color: var(--blue-deep);
-}
-.migration-bundle {
-  top: 20px;
-  z-index: 3;
-}
-
-/* ==========================================================================
-   Chapter 6: Transparent Links Bar + Lightweight Requirements/Fallback/FAQ Dialog
-   ========================================================================== */
-.closing-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-top: 12px;
-  font-size: calc(var(--type-caption) / var(--copy-scale, 1));
-  line-height: 1.4;
-}
-.closing-links a,
-.closing-link-btn {
-  color: var(--blue-deep);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-.closing-links a:hover,
-.closing-link-btn:hover {
-  color: var(--ink);
-}
-.story-motion .closing-summary {
-  top: 530px;
-}
-.story-motion .compat-inline {
-  display: none;
-}
-.compat-inline {
-  margin-top: 24px;
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  background: var(--surface);
-  padding: 14px 18px;
-}
-.compat-inline > summary {
-  cursor: pointer;
-  font-weight: 650;
-  color: var(--ink);
-  font-size: 15px;
-}
-.compat-inline[open] > summary {
-  margin-bottom: 14px;
-}
-
-.compat-dialog {
-  width: min(92vw, 860px);
-  max-height: 86vh;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 22px;
-  background: rgba(250, 252, 255, 0.96);
-  color: var(--ink);
-  box-shadow: 0 30px 70px -24px rgba(15, 36, 72, 0.42);
-  overflow: hidden;
-}
-.compat-dialog::backdrop {
-  background: rgba(16, 36, 68, 0.46);
-  backdrop-filter: blur(6px);
-}
-.compat-dialog__inner {
-  max-height: 86vh;
-  overflow-y: auto;
-  padding: 24px 26px 26px;
-}
-.compat-dialog__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-.compat-dialog__title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.compat-dialog__header h2 {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.3;
-}
-.compat-dialog__sub {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-.compat-dialog__close {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-.compat-dialog__close:hover {
-  background: var(--palette-plate);
-}
-.compat-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
-}
-.compat-card {
-  padding: 15px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-}
-.compat-card h3,
-.compat-card h4 {
-  margin: 0 0 8px;
-  font-size: 15px;
-  color: var(--ink);
-}
-.compat-card ul {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-.compat-card p {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-.compat-note {
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--palette-plate);
-  color: var(--ink);
-  font-size: 12px;
-}
-.compat-card-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 14px;
-  margin-top: 10px;
-  font-size: 13px;
-}
-.compat-card-links a {
-  color: var(--blue-deep);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-@media (max-width: 760px) {
-  .compat-grid { grid-template-columns: 1fr; }
-  .local-pipeline { grid-template-columns: 1fr; gap: 12px; }
-  .migration-path > .story-icon { transform: rotate(90deg); width: 28px; height: 22px; margin-bottom: 4px; }
-  .desktop-compare-stage { padding: 14px; gap: 10px; }
-  .compare-pane { padding: 10px 12px; }
-  .compare-pane__meta, .mini-native-foot { display: none; }
-}
 @media (max-width: 600px) {
   .platform-switch { display: flex; flex-wrap: wrap; justify-content: center; }
-  .platform-switch button { min-width: 0; padding-inline: 10px; font-size: 12px; }
-  .local-device { width: 100%; }
-  .local-device-icon { width: 40px; height: 40px; border-radius: 10px; flex-basis: 40px; }
-  .local-device-icon .platform-icon { width: 22px; height: 22px; }
-  .local-device--mac .platform-icon { width: 26px; height: 26px; }
-  .local-save-mark { top: 10px; right: 10px; }
-  .compat-dialog__inner { padding: 18px; }
+  .platform-switch button { min-width: 0; padding-inline: 12px; font-size: 12px; }
 }

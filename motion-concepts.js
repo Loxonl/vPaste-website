@@ -20,7 +20,6 @@
   };
   const prepareArtwork = (chapter) => {
     if (chapter === 4) window.vpasteSite.loadProductImages(story.querySelector(".settings-sheet"));
-    if (chapter === 5) window.vpasteSite.loadCompareImages?.(story.querySelector(".data-visual"));
     if (chapter === 1) loadArtwork(desktop.querySelector(`.desktop-platform--${document.documentElement.dataset.platform} img`));
   };
   platforms.addEventListener("click", () => {
@@ -79,6 +78,7 @@
     scrollTo({ top: 0, behavior: "instant" });
     const world = story.querySelector(".story-world");
     const actor = story.querySelector(".app-actor");
+    const heroAmbient = story.querySelector(".hero-ambient-stage");
     const content = actor.querySelector(".app-content");
     const board = story.querySelector(".desktop-holder");
     const sheet = story.querySelector(".settings-sheet");
@@ -109,6 +109,7 @@
     layoutWorld();
     const timeline = gsap.timeline({ paused: true, defaults: { ease: "sine.inOut" } });
     gsap.set(actor, { ...poses[0], transformOrigin: "0 0" });
+    if (heroAmbient) gsap.set(heroAmbient, { x: 0, y: 0, scale: 1, autoAlpha: 1, transformOrigin: "50% 50%" });
     gsap.set(board, { x: 507.5, y: 87.32, scale: 0, transformOrigin: "50% 80%" });
     const settingsOrigin = {
       x: poses[4].x + (gear.offsetLeft + gear.offsetWidth / 2) * poses[4].scale - 610,
@@ -125,6 +126,7 @@
     };
     timeline.addLabel("whole-app", 0);
     transition(1, .55);
+    if (heroAmbient) timeline.to(heroAmbient, { x: -160, scale: .96, autoAlpha: 0, duration: .52 }, .55);
     timeline.to(board, { scale: .85, duration: .7 }, .55).addLabel("desktop", 1.3);
     transition(2, 1.55);
     timeline.to(board, { y: -650, rotation: -6, duration: .7 }, 1.55).addLabel("history", featureStart);
@@ -229,11 +231,10 @@
     };
     const stopLoops = () => { demos.stop(); localLoop?.stop(); localLoop = null; recallLoop?.stop(); recallLoop = null; pauseButton.hidden = true; delete story.dataset.demo; };
     const startLoops = () => {
-      const compareMode = step === 1 && story.dataset.experienceMode === "compare";
-      if (step === 1 && !compareMode) recallLoop = window.createRecallLoop({ actor, desktop });
+      if (step === 1) recallLoop = window.createRecallLoop({ actor, desktop });
       if (step >= 2 && step <= 8) { demos.enter(step - 2); story.dataset.demo = String(step - 2); }
       if (step === 15) localLoop = window.createLocalHistoryLoop({ root: dataVisual, actor, cards });
-      pauseButton.hidden = (step !== 1 || compareMode) && !(step >= 2 && step <= 8) && step !== 15;
+      pauseButton.hidden = step !== 1 && !(step >= 2 && step <= 8) && step !== 15;
       pauseLoops();
     };
     const togglePause = () => { paused = !paused; pauseLoops(); };
@@ -251,9 +252,6 @@
       const group = detailGroup(step);
       const sameChapter = !!group && group === detailGroup(index);
       if (index === step || (transitionTween && !(fast && sameChapter && transitionGroup === group))) return false;
-      if (step === 1 && index !== 1 && story.dataset.experienceMode === "compare") {
-        window.vpasteSite.setExperienceMode?.("single");
-      }
       transitionTween?.kill();
       finishIntro();
       stopLoops();
@@ -275,10 +273,15 @@
         }
         const readPose = element => Object.fromEntries(["x", "y", "xPercent", "yPercent", "scaleX", "scaleY", "rotation"].map(key => [key, gsap.getProperty(element, key)]));
         const before = elements.map(readPose);
+        const ambientBefore = heroAmbient ? { x: gsap.getProperty(heroAmbient, "x"), scale: gsap.getProperty(heroAmbient, "scale"), autoAlpha: gsap.getProperty(heroAmbient, "opacity") } : null;
         timeline.time(stops[step]);
         const after = elements.map(readPose);
+        const ambientAfter = heroAmbient ? { x: gsap.getProperty(heroAmbient, "x"), scale: gsap.getProperty(heroAmbient, "scale"), autoAlpha: gsap.getProperty(heroAmbient, "opacity") } : null;
         transitionTween = gsap.timeline({ defaults: { duration: 1.35, ease: "sine.inOut" }, onComplete: complete });
         elements.forEach((element, i) => transitionTween.fromTo(element, before[i], after[i], 0));
+        if (heroAmbient && (previousChapter === 0 || targetChapter === 0)) {
+          transitionTween.fromTo(heroAmbient, ambientBefore, ambientAfter, 0);
+        }
         return true;
       }
       transitionTween = timeline.tweenTo(stops[step], {
@@ -289,7 +292,6 @@
     };
     jumpTo = (time) => go(stops.reduce((best, value, i) => Math.abs(value - time) < Math.abs(stops[best] - time) ? i : best, 0));
     const wheel = (event) => {
-      if (document.documentElement.dataset.dialogOpen === "true") return;
       // Read the unit first: some browsers use it to choose compatible delta values.
       const mode = event.deltaMode;
       const deltaY = event.deltaY;
@@ -348,7 +350,6 @@
       }
     };
     const keyboard = (event) => {
-      if (document.documentElement.dataset.dialogOpen === "true") return;
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat ||
           event.target.closest("input, textarea, select, [contenteditable=true]") ||
           (event.code === "Space" && event.target.closest("a, button"))) return;
@@ -441,6 +442,7 @@
       gallery.querySelectorAll(".feature-example").forEach(example => example.removeAttribute("aria-hidden"));
       story.querySelectorAll("[data-feature-jump], [data-format-jump]").forEach(button => button.removeAttribute("aria-pressed"));
       document.body.classList.remove("story-motion");
+      if (heroAmbient) gsap.set(heroAmbient, { clearProps: "all" });
       document.querySelector(".scroll-progress span").style.removeProperty("transform");
     };
   });

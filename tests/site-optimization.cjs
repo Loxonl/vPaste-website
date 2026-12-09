@@ -32,9 +32,11 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://vpaste.app/${language}/`);
       assert.equal(await page.locator('link[rel="alternate"][hreflang]').count(), 3);
       assert.equal(await page.locator('meta[property="og:image"]').getAttribute("content"), "https://vpaste.app/assets/share-cover.jpg");
+      const latestManifestForSchema = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../download/stable/latest.json"), "utf8"));
       const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
       assert.equal(schema["@type"], "SoftwareApplication");
-      assert.equal(schema.softwareVersion, "2.0.0");
+      assert.equal(schema.softwareVersion, String(latestManifestForSchema.version || "").replace(/^v/i, ""));
+      assert.equal(schema.operatingSystem, "Windows 10+, Windows 11, macOS 11+");
       assert.equal(schema.license, "https://www.gnu.org/licenses/gpl-3.0.html");
       assert.equal(schema.offers?.price, "0");
       assert.equal(schema.downloadUrl, "https://github.com/Loxonl/vPaste-desktop/releases");
@@ -134,8 +136,6 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
     await page.locator(".settings-sheet img").evaluate(img => img.decode());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.close();
-    const latestManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../download/stable/latest.json"), "utf8"));
-    const expectedVersionBadge = `v${String(latestManifest.version || "").replace(/^v/i, "")}`;
     // Detection is simulated in Chromium; this does not claim native Safari testing.
     for (const [platform, touch, expected] of [["Win32", 0, "windows"], ["MacIntel", 0, "macos"], ["MacIntel", 5, "windows"], ["Linux x86_64", 0, "windows"]]) {
       const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, userAgent: platform.includes("Mac") ? "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" : `Mozilla/5.0 (${platform})` });
@@ -149,39 +149,32 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       assert.equal(await p.locator("html").getAttribute("data-platform"), expected);
       assert((await p.locator("[data-platform-shortcut]").allTextContents()).every(text => text === (expected === "macos" ? "Option + V" : "Alt + V")));
       assert.equal(await p.locator(".demo-format-note kbd").textContent(), "Shift + Enter", "Plain-text paste uses the same shortcut on Windows and Mac");
-      // Verify v2.0 platform-adaptive download priority, Finder/Explorer card 4 sync, and release version display.
+      // Verify platform-adaptive download priority, Finder/Explorer card 4 sync, and evergreen clean header.
       const primaryTarget = expected === "macos" ? "macos" : "windows";
       assert(await p.locator(`.hero-downloads [data-download="${primaryTarget}"]`).evaluate(el => el.classList.contains("is-platform-primary")), `Primary download button highlights ${primaryTarget}`);
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source em").textContent(), expected === "macos" ? "Finder" : "File Explorer");
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-file-preview strong").textContent(), expected === "macos" ? "~/Demo/vPaste Intro.pdf" : "C:/Demo/vPaste Intro.pdf");
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source img").getAttribute("src"), expected === "macos" ? "/assets/apps/finder.svg" : "/assets/apps/explorer.webp");
-      assert.equal(await p.locator(".intro-heading [data-release-version]").textContent(), expectedVersionBadge, "Dynamic version badge reads live latest.json");
+      assert.equal(await p.locator(".version-pill, [data-release-version], .compat-trigger, #compat-dialog, .compat-inline, .desktop-compare-stage").count(), 0, "Evergreen site omits version badges, FAQ modal, and compare stage");
       await p.close();
     }
-    // Verify v2.0 Compare mode in Chapter 1, macOS DMG resolver fallback, zero-404 productSource fallback, and Requirements/FAQ dialog.
+    // Verify clean 2-platform switch, backdrop-filter unobstructed in Chapter 1, macOS DMG resolver, and zero-404 productSource fallback.
     {
       const v2Page = await browser.newPage({ viewport: { width: 1280, height: 720 }, locale: "zh-CN" });
       watch(v2Page);
       await v2Page.goto(base + "/zh/", { waitUntil: "networkidle" });
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "macos", "zh").src), "/assets/product/settings-theme-macos-zh.webp");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "windows", "en").src), "/assets/product/settings-theme-windows-en.webp");
-      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("compare", "macos", "zh").src), "/assets/product/compare-macos-zh.webp");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("nonexistent-demo", "macos", "zh").src), "/assets/product/nonexistent-demo-zh.webp");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_aarch64.app.tar.gz" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-universal": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://evil.example.com/fake.dmg" } })), null);
-      await v2Page.locator(".intro-colophon [data-open-compat]").click();
-      assert.equal(await v2Page.locator("#compat-dialog").evaluate(el => el.open), true, "Requirements & FAQ dialog opens cleanly");
-      assert(await v2Page.locator('#compat-dialog a[href="https://github.com/Loxonl/vPaste-desktop/releases/tag/v1.7.0"]').isVisible(), "v1.7.0 fallback link is present");
-      assert((await v2Page.locator("#compat-dialog").innerText()).includes("--main-ui=webview"), "WebView escape hatch is documented");
-      await v2Page.locator("#compat-dialog [data-close-compat]").click();
-      assert.equal(await v2Page.locator("#compat-dialog").evaluate(el => el.open), false, "Requirements & FAQ dialog closes cleanly");
+      assert.equal(await v2Page.locator("[data-platform-button]").count(), 2, "Chapter 1 platform switch offers clean Windows | macOS toggle");
       await chapter(v2Page, 1);
-      await v2Page.locator('[data-platform-button="compare"]').click();
-      assert.equal(await v2Page.locator(".continuous-story").getAttribute("data-experience-mode"), "compare");
-      assert(await v2Page.locator(".desktop-compare-stage").isVisible(), "Chapter 1 dual-native compare view displays cleanly");
-      await chapter(v2Page, 2);
-      assert.equal(await v2Page.locator(".continuous-story").getAttribute("data-experience-mode"), "single", "Leaving Chapter 1 restores single-platform mode");
+      await v2Page.locator('[data-platform-button="macos"]').click();
+      await v2Page.waitForTimeout(200);
+      assert.equal(await v2Page.locator(".app-actor").evaluate(el => getComputedStyle(el).clipPath), "none", "Chapter 1 avoids clip-path backdrop root on app-actor");
+      assert.equal(await v2Page.locator(".story-product").evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)", "Product shell stays transparent so backdrop-filter samples wallpaper");
       await v2Page.close();
     }
     for (const script of ["site-copy.js", "site.js", "story-icons.js", "site-background.js", "product-demos.js", "motion-concepts.js"]) {
