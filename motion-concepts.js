@@ -78,7 +78,6 @@
     scrollTo({ top: 0, behavior: "instant" });
     const world = story.querySelector(".story-world");
     const actor = story.querySelector(".app-actor");
-    const heroAmbient = story.querySelector(".hero-ambient-stage");
     const content = actor.querySelector(".app-content");
     const board = story.querySelector(".desktop-holder");
     const sheet = story.querySelector(".settings-sheet");
@@ -109,7 +108,6 @@
     layoutWorld();
     const timeline = gsap.timeline({ paused: true, defaults: { ease: "sine.inOut" } });
     gsap.set(actor, { ...poses[0], transformOrigin: "0 0" });
-    if (heroAmbient) gsap.set(heroAmbient, { x: 0, y: 0, scale: 1, autoAlpha: 1, transformOrigin: "50% 50%" });
     gsap.set(board, { x: 507.5, y: 87.32, scale: 0, transformOrigin: "50% 80%" });
     const settingsOrigin = {
       x: poses[4].x + (gear.offsetLeft + gear.offsetWidth / 2) * poses[4].scale - 610,
@@ -126,7 +124,6 @@
     };
     timeline.addLabel("whole-app", 0);
     transition(1, .55);
-    if (heroAmbient) timeline.to(heroAmbient, { x: -160, scale: .96, autoAlpha: 0, duration: .52 }, .55);
     timeline.to(board, { scale: .85, duration: .7 }, .55).addLabel("desktop", 1.3);
     transition(2, 1.55);
     timeline.to(board, { y: -650, rotation: -6, duration: .7 }, 1.55).addLabel("history", featureStart);
@@ -273,15 +270,10 @@
         }
         const readPose = element => Object.fromEntries(["x", "y", "xPercent", "yPercent", "scaleX", "scaleY", "rotation"].map(key => [key, gsap.getProperty(element, key)]));
         const before = elements.map(readPose);
-        const ambientBefore = heroAmbient ? { x: gsap.getProperty(heroAmbient, "x"), scale: gsap.getProperty(heroAmbient, "scale"), autoAlpha: gsap.getProperty(heroAmbient, "opacity") } : null;
         timeline.time(stops[step]);
         const after = elements.map(readPose);
-        const ambientAfter = heroAmbient ? { x: gsap.getProperty(heroAmbient, "x"), scale: gsap.getProperty(heroAmbient, "scale"), autoAlpha: gsap.getProperty(heroAmbient, "opacity") } : null;
         transitionTween = gsap.timeline({ defaults: { duration: 1.35, ease: "sine.inOut" }, onComplete: complete });
         elements.forEach((element, i) => transitionTween.fromTo(element, before[i], after[i], 0));
-        if (heroAmbient && (previousChapter === 0 || targetChapter === 0)) {
-          transitionTween.fromTo(heroAmbient, ambientBefore, ambientAfter, 0);
-        }
         return true;
       }
       transitionTween = timeline.tweenTo(stops[step], {
@@ -442,7 +434,6 @@
       gallery.querySelectorAll(".feature-example").forEach(example => example.removeAttribute("aria-hidden"));
       story.querySelectorAll("[data-feature-jump], [data-format-jump]").forEach(button => button.removeAttribute("aria-pressed"));
       document.body.classList.remove("story-motion");
-      if (heroAmbient) gsap.set(heroAmbient, { clearProps: "all" });
       document.querySelector(".scroll-progress span").style.removeProperty("transform");
     };
   });

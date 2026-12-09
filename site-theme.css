@@ -226,124 +226,48 @@ body:not(.story-motion) .local-reading-cards { display: grid; grid-template-colu
 }
 
 /* ==========================================================================
-   第 1 幕首屏深色极光陈列衬底（Ambient Stage）
-   ========================================================================== */
-.hero-ambient-stage {
-  display: none;
-}
-.story-motion .hero-ambient-stage {
-  display: block;
-  position: absolute;
-  left: 108px;
-  top: 408px;
-  width: 1224px;
-  height: 326px;
-  z-index: 12;
-  border-radius: 28px;
-  pointer-events: none;
-  overflow: hidden;
-  box-shadow: 0 34px 66px -28px rgba(10, 22, 54, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  transition: background 380ms ease;
-}
-.story-motion .hero-ambient-stage::before,
-.story-motion .hero-ambient-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* Windows 首屏衬底：深午夜靛蓝 + 青蓝/电光蓝/紫靛丝绸折光 */
-html[data-platform="windows"] .story-motion .hero-ambient-stage {
-  background:
-    radial-gradient(62% 115% at 14% 78%, rgba(14, 211, 245, 0.72) 0%, rgba(14, 165, 233, 0.22) 45%, transparent 72%),
-    radial-gradient(58% 120% at 52% 24%, rgba(59, 130, 246, 0.72) 0%, rgba(37, 99, 235, 0.25) 48%, transparent 74%),
-    radial-gradient(60% 115% at 88% 72%, rgba(139, 92, 246, 0.74) 0%, rgba(79, 70, 229, 0.26) 46%, transparent 72%),
-    linear-gradient(135deg, #061026 0%, #0c1f4a 48%, #10153a 100%);
-}
-html[data-platform="windows"] .story-motion .hero-ambient-stage::before {
-  background: linear-gradient(108deg, transparent 8%, rgba(125, 211, 252, 0.24) 28%, rgba(59, 130, 246, 0.08) 46%, rgba(167, 139, 250, 0.28) 72%, transparent 92%);
-  transform: skewY(-5deg) scale(1.1);
-}
-html[data-platform="windows"] .story-motion .hero-ambient-stage::after {
-  background: radial-gradient(85% 42% at 50% 0%, rgba(186, 230, 253, 0.22) 0%, transparent 72%);
-}
-/* macOS 首屏衬底：深暮紫夜空 + 青碧/紫罗兰/珊瑚玫瑰/琥珀金极光曲线 */
-html[data-platform="macos"] .story-motion .hero-ambient-stage {
-  background:
-    radial-gradient(54% 125% at 10% 74%, rgba(20, 212, 224, 0.78) 0%, rgba(14, 165, 233, 0.26) 46%, transparent 72%),
-    radial-gradient(54% 125% at 40% 34%, rgba(192, 38, 211, 0.74) 0%, rgba(124, 58, 237, 0.28) 48%, transparent 74%),
-    radial-gradient(52% 125% at 70% 78%, rgba(244, 63, 94, 0.78) 0%, rgba(225, 29, 72, 0.26) 48%, transparent 72%),
-    radial-gradient(50% 120% at 94% 28%, rgba(251, 191, 36, 0.78) 0%, rgba(249, 115, 22, 0.28) 48%, transparent 72%),
-    linear-gradient(135deg, #0b0a22 0%, #1a113b 52%, #24102c 100%);
-}
-html[data-platform="macos"] .story-motion .hero-ambient-stage::before {
-  background: linear-gradient(104deg, rgba(103, 232, 249, 0.18) 0%, rgba(232, 121, 249, 0.26) 38%, rgba(251, 113, 133, 0.24) 68%, rgba(253, 224, 71, 0.24) 100%);
-  clip-path: polygon(0 46%, 100% 18%, 100% 62%, 0 92%);
-  filter: blur(18px);
-}
-html[data-platform="macos"] .story-motion .hero-ambient-stage::after {
-  background: radial-gradient(85% 42% at 50% 0%, rgba(245, 208, 254, 0.22) 0%, transparent 72%);
-}
-/* 阅读模式首屏主面板同步带柔和深色衬底 */
-body:not(.story-motion) .story-world > .app-actor {
-  padding: 22px;
-  border-radius: 24px;
-  background:
-    radial-gradient(60% 115% at 15% 78%, rgba(14, 211, 245, 0.62) 0%, transparent 72%),
-    radial-gradient(60% 115% at 86% 72%, rgba(139, 92, 246, 0.64) 0%, transparent 72%),
-    linear-gradient(135deg, #071228 0%, #0e224e 52%, #11163b 100%);
-}
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor {
-  background:
-    radial-gradient(54% 120% at 12% 74%, rgba(20, 212, 224, 0.72) 0%, transparent 72%),
-    radial-gradient(54% 120% at 46% 32%, rgba(192, 38, 211, 0.68) 0%, transparent 74%),
-    radial-gradient(52% 120% at 88% 68%, rgba(251, 146, 60, 0.72) 0%, transparent 72%),
-    linear-gradient(135deg, #0b0a22 0%, #1a113b 52%, #24102c 100%);
-}
-
-/* ==========================================================================
-   第 2 幕深色桌面控件（Windows 深色半透任务栏 / macOS 深色玻璃菜单栏与 Dock）
+   第 2 幕低饱和深色桌面控件（Windows 深石板任务栏 / macOS 深暮玻璃菜单栏与 Dock）
    ========================================================================== */
 .desktop-holder .shortcut-desktop {
-  border-color: #1a2944;
-  background: #0a1428;
-  box-shadow: 0 36px 72px -30px rgba(8, 18, 42, 0.56);
+  border-color: #202a38;
+  background: #121821;
+  box-shadow: 0 34px 68px -30px rgba(10, 16, 26, 0.48);
 }
-.desktop-holder .desktop-platform--windows { background: #071124; }
-.desktop-holder .desktop-platform--macos { background: #0f0b24; }
+.desktop-holder .desktop-platform--windows { background: #121923; }
+.desktop-holder .desktop-platform--macos { background: #141921; }
 .desktop-holder .windows-taskbar {
-  background: rgba(12, 20, 38, 0.72);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(16, 22, 31, 0.74);
+  backdrop-filter: blur(18px) saturate(1.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .desktop-holder .windows-taskbar b {
-  color: rgba(240, 246, 255, 0.92);
+  color: rgba(238, 243, 250, 0.92);
 }
 .desktop-holder .mac-menu {
-  background: rgba(12, 10, 28, 0.44);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.94);
+  background: rgba(17, 21, 29, 0.48);
+  backdrop-filter: blur(18px) saturate(1.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(246, 248, 252, 0.92);
 }
 .desktop-holder .mac-dock {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(18px) saturate(1.6);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(235, 240, 248, 0.16);
+  backdrop-filter: blur(18px) saturate(1.28);
+  -webkit-backdrop-filter: blur(18px) saturate(1.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.44);
+  box-shadow: 0 12px 28px rgba(6, 10, 18, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 .desktop-holder .desktop-shortcut-mark .demo-key {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(147, 197, 253, 0.85);
-  color: #164cc4;
-  box-shadow: 0 3px 0 rgba(59, 130, 246, 0.55), 0 10px 26px rgba(4, 12, 32, 0.45);
+  background: rgba(250, 252, 255, 0.94);
+  border-color: rgba(186, 204, 226, 0.85);
+  color: #1b3d7a;
+  box-shadow: 0 3px 0 rgba(47, 111, 224, 0.36), 0 10px 24px rgba(8, 14, 24, 0.34);
 }
 
 /* ==========================================================================
-   双端原生产品面板皮肤（清空外壳实心底色，单层精准承载 Acrylic 与 Liquid Glass）
+   双端原生产品面板皮肤（清空外壳实心底色，按浅色页面背景 vs 第 2 幕桌面壁纸分区治理）
    ========================================================================== */
 html[data-platform] .story-product.vp-product-surface,
 html[data-platform] .reading-product.vp-product-surface {
@@ -359,52 +283,67 @@ html[data-platform] .reading-product.vp-product-surface {
   margin-right: auto;
 }
 
-/* --- Windows: WinUI 3 Acrylic 通透亚克力磨砂皮肤 --- */
+/* --- Windows: WinUI 3 浅色亚克力面板（第 1 幕及第 3–7 幕浅色电光白背景） --- */
 html[data-platform="windows"] .story-product .vp-app-window,
 html[data-platform="windows"] .reading-product .vp-app-window {
   border-radius: 13px;
-  background: linear-gradient(180deg, rgba(244, 248, 255, 0.84) 0%, rgba(232, 240, 251, 0.80) 100%);
-  backdrop-filter: blur(26px) saturate(1.5) brightness(1.06);
-  -webkit-backdrop-filter: blur(26px) saturate(1.5) brightness(1.06);
-  box-shadow: 0 28px 54px -22px rgba(10, 24, 52, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 0 0 1px rgba(22, 58, 112, 0.14);
-}
-/* Windows 在深色背景舞台（第 1 幕首屏衬底、第 2 幕深色壁纸及阅读模式桌面窗）强化亚克力透色层次 */
-html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-window,
-html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-window,
-html[data-platform="windows"] .desktop-reading-window .vp-app-window {
-  background: linear-gradient(180deg, rgba(232, 242, 255, 0.40) 0%, rgba(206, 226, 252, 0.30) 100%);
-  backdrop-filter: blur(24px) saturate(1.75) brightness(1.06);
-  -webkit-backdrop-filter: blur(24px) saturate(1.75) brightness(1.06);
-  box-shadow: 0 28px 56px -20px rgba(4, 12, 32, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.80), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, rgba(247, 250, 255, 0.92) 0%, rgba(238, 244, 253, 0.88) 100%);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 22px 46px -22px rgba(22, 58, 112, 0.22), 0 6px 16px -8px rgba(22, 58, 112, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(22, 58, 112, 0.13);
 }
 html[data-platform="windows"] .vp-app-bar {
-  background: rgba(255, 255, 255, 0.58);
-  border-bottom: 1px solid rgba(22, 58, 112, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(22, 58, 112, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
-html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-bar,
-html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-bar,
+html[data-platform="windows"] .vp-app-tab {
+  color: #3b526d;
+}
+html[data-platform="windows"] .vp-app-tab.is-active {
+  color: #1c53c2;
+}
+html[data-platform="windows"] .vp-app-icon-button,
+html[data-platform="windows"] .vp-app-tab-add {
+  color: #364e6a;
+}
+/* 仅第 2 幕桌面呼出态与阅读模式桌面窗：WinUI 3 浅色亚克力真实穿透底层低饱和壁纸 */
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product .vp-app-window,
+html[data-platform="windows"] .desktop-reading-window .vp-app-window {
+  background: linear-gradient(180deg, rgba(238, 243, 249, 0.50) 0%, rgba(224, 232, 242, 0.40) 100%);
+  backdrop-filter: blur(22px) saturate(1.32) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(1.32) brightness(1.06);
+  box-shadow: 0 26px 52px -20px rgba(6, 11, 20, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.82), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+}
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product .vp-app-bar,
 html[data-platform="windows"] .desktop-reading-window .vp-app-bar {
-  background: rgba(246, 250, 255, 0.54);
-  border-bottom-color: rgba(255, 255, 255, 0.36);
+  background: rgba(246, 249, 253, 0.64);
+  border-bottom-color: rgba(255, 255, 255, 0.38);
 }
-html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab,
-html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab,
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab,
 html[data-platform="windows"] .desktop-reading-window .vp-app-tab {
-  color: rgba(16, 36, 68, 0.84);
+  color: #1a2d44;
 }
-html[data-platform="windows"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab.is-active,
-html[data-platform="windows"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab.is-active,
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab.is-active,
 html[data-platform="windows"] .desktop-reading-window .vp-app-tab.is-active {
   color: #164cc4;
 }
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product :is(.vp-app-icon-button, .vp-app-tab-add),
+html[data-platform="windows"] .desktop-reading-window :is(.vp-app-icon-button, .vp-app-tab-add) {
+  color: #1e334d;
+}
 html[data-platform="windows"] .vp-clip-card {
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.90);
-  box-shadow: 0 10px 22px rgba(10, 22, 46, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 20px rgba(14, 30, 56, 0.10), inset 0 0 0 1px rgba(22, 58, 112, 0.08);
+}
+html[data-platform="windows"] .continuous-story[data-chapter="1"] .story-product .vp-clip-card,
+html[data-platform="windows"] .desktop-reading-window .vp-clip-card {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 22px rgba(8, 14, 26, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.68);
 }
 
-/* --- macOS 26: Liquid Glass 液态玻璃悬浮胶囊皮肤 --- */
+/* --- macOS 26: Liquid Glass 浅色液态玻璃面板与独立悬浮胶囊（第 1 幕及第 3–7 幕浅色电光白背景） --- */
 html[data-platform="macos"] .story-product.vp-product-surface,
 html[data-platform="macos"] .reading-product.vp-product-surface {
   border-radius: 24px;
@@ -412,19 +351,18 @@ html[data-platform="macos"] .reading-product.vp-product-surface {
 html[data-platform="macos"] .story-product .vp-app-window,
 html[data-platform="macos"] .reading-product .vp-app-window {
   border-radius: 24px;
-  background: linear-gradient(155deg, rgba(246, 250, 255, 0.82) 0%, rgba(232, 242, 255, 0.72) 100%);
-  backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
-  -webkit-backdrop-filter: blur(26px) saturate(1.9) brightness(1.06);
-  box-shadow: 0 28px 58px -20px rgba(18, 42, 84, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(166, 191, 229, 0.58);
+  background: linear-gradient(160deg, rgba(244, 248, 255, 0.88) 0%, rgba(232, 240, 252, 0.78) 54%, rgba(242, 247, 255, 0.86) 100%);
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow: 0 24px 52px -20px rgba(20, 46, 88, 0.20), 0 6px 18px -8px rgba(20, 46, 88, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(188, 208, 236, 0.45), inset 0 0 0 1px rgba(154, 180, 218, 0.54);
 }
-/* macOS 在深色极光舞台（第 1 幕首屏衬底、第 2 幕深色壁纸及阅读模式桌面窗）：极致通透液态玻璃 + 镜面高光边 */
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-window,
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-window,
+/* 仅第 2 幕桌面呼出态与阅读模式桌面窗：macOS 26 液态玻璃真实穿透底层低饱和壁纸 + 镜面高光边 */
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-window,
 html[data-platform="macos"] .desktop-reading-window .vp-app-window {
-  background: linear-gradient(158deg, rgba(255, 255, 255, 0.18) 0%, rgba(222, 234, 255, 0.10) 48%, rgba(255, 234, 244, 0.14) 100%);
-  backdrop-filter: blur(22px) saturate(2.15) brightness(1.06);
-  -webkit-backdrop-filter: blur(22px) saturate(2.15) brightness(1.06);
-  box-shadow: 0 34px 68px -18px rgba(6, 6, 24, 0.58), inset 0 1.5px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.44);
+  background: linear-gradient(158deg, rgba(244, 248, 255, 0.20) 0%, rgba(226, 234, 244, 0.12) 50%, rgba(242, 238, 232, 0.16) 100%);
+  backdrop-filter: blur(20px) saturate(1.42) brightness(1.08);
+  -webkit-backdrop-filter: blur(20px) saturate(1.42) brightness(1.08);
+  box-shadow: 0 32px 64px -18px rgba(6, 10, 18, 0.56), inset 0 1.5px 0 rgba(255, 255, 255, 0.84), inset 0 -1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.38);
 }
 /* 第 2 幕停靠桌面底框时底角自然契合屏幕边框 */
 html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product.vp-product-surface,
@@ -433,7 +371,7 @@ html[data-platform="macos"] .desktop-reading-window .reading-product.vp-product-
 html[data-platform="macos"] .desktop-reading-window .vp-app-window {
   border-radius: 22px 22px 14px 14px;
 }
-/* macOS 26 顶栏：去通栏底线，独立悬浮液态玻璃胶囊控件（不在内层嵌套 backdrop-filter 以保持原始 offsetLeft 坐标系） */
+/* macOS 26 顶栏：去通栏底线，独立悬浮液态玻璃胶囊控件（浅色背景下保证高对比深石板灰文字） */
 html[data-platform="macos"] .vp-app-bar {
   background: transparent;
   border-bottom: 0;
@@ -449,9 +387,9 @@ html[data-platform="macos"] .vp-app-tab-add {
   max-width: 32px;
   flex: 0 0 32px;
   border-radius: 999px;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.88), rgba(240, 246, 255, 0.68));
-  box-shadow: 0 5px 14px rgba(18, 44, 86, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 0 0 1px rgba(190, 212, 242, 0.65);
-  color: #1d355e;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(237, 244, 254, 0.84));
+  box-shadow: 0 4px 12px rgba(20, 46, 88, 0.11), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(148, 176, 216, 0.58);
+  color: #1d2b3a;
 }
 html[data-platform="macos"] .vp-app-tabs {
   height: 32px;
@@ -459,56 +397,61 @@ html[data-platform="macos"] .vp-app-tabs {
   gap: 2px;
   padding: 3px 4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(238, 245, 255, 0.62));
-  box-shadow: 0 5px 14px rgba(18, 44, 86, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(190, 212, 242, 0.62);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(235, 243, 254, 0.78));
+  box-shadow: 0 4px 12px rgba(20, 46, 88, 0.10), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(148, 176, 216, 0.56);
 }
 html[data-platform="macos"] .vp-app-tab {
   height: 26px;
   min-width: 50px;
   padding-inline: 10px;
   border-radius: 999px;
-  color: rgba(24, 46, 82, 0.78);
+  color: #2c3e55;
   font-size: 12.5px;
+}
+html[data-platform="macos"] .vp-app-tab svg {
+  color: #2c3e55;
 }
 html[data-platform="macos"] .vp-app-tab::after {
   display: none;
 }
 html[data-platform="macos"] .vp-app-tab.is-active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.86));
+  background: linear-gradient(180deg, #ffffff, rgba(244, 249, 255, 0.94));
   color: #164cc4;
-  box-shadow: 0 2px 8px rgba(18, 44, 86, 0.14), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 7px rgba(22, 76, 196, 0.15), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(47, 111, 224, 0.24);
 }
-/* 深色极光背景上的 macOS 26 胶囊：真机级深透液态玻璃阻尼 + 镜面银白内描边 + 高对比纯白文字 */
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product :is(.vp-app-icon-button, .vp-app-tab-add),
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor :is(.vp-app-icon-button, .vp-app-tab-add),
+html[data-platform="macos"] .vp-app-tab.is-active svg {
+  color: #164cc4;
+}
+/* 仅第 2 幕低饱和深色壁纸上的 macOS 26 悬浮胶囊：深霜透底玻璃 + 银白高光内描边 + 锐利纯白文字 */
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product :is(.vp-app-icon-button, .vp-app-tab-add),
 html[data-platform="macos"] .desktop-reading-window :is(.vp-app-icon-button, .vp-app-tab-add) {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), rgba(18, 22, 46, 0.30));
-  box-shadow: 0 6px 16px rgba(6, 8, 26, 0.32), inset 0 1.2px 0 rgba(255, 255, 255, 0.82), inset 0 0 0 1px rgba(255, 255, 255, 0.36);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.22), rgba(18, 24, 34, 0.44));
+  box-shadow: 0 6px 16px rgba(6, 10, 18, 0.30), inset 0 1.2px 0 rgba(255, 255, 255, 0.78), inset 0 0 0 1px rgba(255, 255, 255, 0.30);
   color: rgba(255, 255, 255, 0.96);
 }
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tabs,
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tabs,
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-tabs,
 html[data-platform="macos"] .desktop-reading-window .vp-app-tabs {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(16, 20, 44, 0.32));
-  box-shadow: 0 6px 16px rgba(6, 8, 26, 0.28), inset 0 1.2px 0 rgba(255, 255, 255, 0.80), inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(18, 24, 34, 0.44));
+  box-shadow: 0 6px 16px rgba(6, 10, 18, 0.26), inset 0 1.2px 0 rgba(255, 255, 255, 0.76), inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab,
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab,
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab,
 html[data-platform="macos"] .desktop-reading-window .vp-app-tab {
   color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 1px 2px rgba(8, 10, 28, 0.42);
+  text-shadow: 0 1px 2px rgba(8, 12, 20, 0.52);
 }
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab svg,
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab svg,
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab svg,
 html[data-platform="macos"] .desktop-reading-window .vp-app-tab svg {
   color: rgba(255, 255, 255, 0.96);
 }
-html[data-platform="macos"] .continuous-story:is([data-chapter="0"], [data-chapter="1"]) .story-product .vp-app-tab.is-active,
-html[data-platform="macos"] body:not(.story-motion) .story-world > .app-actor .vp-app-tab.is-active,
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab.is-active,
 html[data-platform="macos"] .desktop-reading-window .vp-app-tab.is-active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.20));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.18));
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(6, 8, 28, 0.26), inset 0 1.2px 0 rgba(255, 255, 255, 0.94), inset 0 0 0 1px rgba(255, 255, 255, 0.46);
+  box-shadow: 0 2px 10px rgba(6, 10, 18, 0.28), inset 0 1.2px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.44);
+}
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-app-tab.is-active svg,
+html[data-platform="macos"] .desktop-reading-window .vp-app-tab.is-active svg {
+  color: #ffffff;
 }
 /* macOS 模式下第 3 幕分类演示使用液态玻璃药丸高亮，并保留隐形指示器对齐几何 */
 html[data-platform="macos"] .app-actor[data-demo="categories"] .demo-tab-indicator {
@@ -518,20 +461,31 @@ html[data-platform="macos"] .app-actor[data-demo="categories"] .demo-tab-indicat
 html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.is-active {
   background: transparent;
   box-shadow: none;
-  color: rgba(24, 46, 82, 0.72);
+  color: #2c3e55;
+}
+html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.is-active svg {
+  color: #2c3e55;
 }
 html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.demo-tab-active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.86));
+  background: linear-gradient(180deg, #ffffff, rgba(244, 249, 255, 0.94));
   color: #164cc4;
-  box-shadow: 0 2px 8px rgba(18, 44, 86, 0.14), inset 0 1px 0 #ffffff;
+  box-shadow: 0 2px 7px rgba(22, 76, 196, 0.15), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(47, 111, 224, 0.24);
+}
+html[data-platform="macos"] .app-actor[data-demo="categories"] .vp-app-tab.demo-tab-active svg {
+  color: #164cc4;
 }
 html[data-platform="macos"] .vp-clip-card {
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 14px 30px rgba(8, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(18, 42, 82, 0.12), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(166, 191, 229, 0.42);
+}
+html[data-platform="macos"] .continuous-story[data-chapter="1"] .story-product .vp-clip-card,
+html[data-platform="macos"] .desktop-reading-window .vp-clip-card {
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 14px 30px rgba(6, 10, 20, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.52);
 }
 html[data-platform="macos"] .vp-clip-card__body {
-  background: rgba(255, 255, 255, 0.90);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 @media (max-width: 600px) {
