@@ -134,6 +134,8 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
     await page.locator(".settings-sheet img").evaluate(img => img.decode());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.close();
+    const latestManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../download/stable/latest.json"), "utf8"));
+    const expectedVersionBadge = `v${String(latestManifest.version || "").replace(/^v/i, "")}`;
     // Detection is simulated in Chromium; this does not claim native Safari testing.
     for (const [platform, touch, expected] of [["Win32", 0, "windows"], ["MacIntel", 0, "macos"], ["MacIntel", 5, "windows"], ["Linux x86_64", 0, "windows"]]) {
       const p = await browser.newPage({ viewport: { width: 1280, height: 720 }, userAgent: platform.includes("Mac") ? "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" : `Mozilla/5.0 (${platform})` });
@@ -153,7 +155,7 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source em").textContent(), expected === "macos" ? "Finder" : "File Explorer");
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-file-preview strong").textContent(), expected === "macos" ? "~/Demo/vPaste Intro.pdf" : "C:/Demo/vPaste Intro.pdf");
       assert.equal(await p.locator(".story-product .vp-clip-card--file .vp-app-source img").getAttribute("src"), expected === "macos" ? "/assets/apps/finder.svg" : "/assets/apps/explorer.webp");
-      assert.equal(await p.locator(".intro-heading [data-release-version]").textContent(), "v1.7.0", "Dynamic version badge reads live latest.json");
+      assert.equal(await p.locator(".intro-heading [data-release-version]").textContent(), expectedVersionBadge, "Dynamic version badge reads live latest.json");
       await p.close();
     }
     // Verify v2.0 Compare mode in Chapter 1, macOS DMG resolver fallback, zero-404 productSource fallback, and Requirements/FAQ dialog.
