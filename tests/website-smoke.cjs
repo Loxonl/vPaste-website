@@ -44,7 +44,7 @@ async function layout(page) {
           await page.locator('[data-language-button="' + language + '"]').click();
           assert.equal(await page.locator("#search, .capture-slot").count(), 0);
           await page.locator(".settings-sheet").scrollIntoViewIfNeeded();
-          await page.waitForFunction(language => document.querySelector(".settings-sheet img").getAttribute("src") === "/assets/product/settings-theme-" + language + ".webp", language);
+          await page.waitForFunction(language => document.querySelector(".settings-sheet img").getAttribute("src") === "/assets/product/settings-theme-windows-" + language + ".webp", language);
           assert.equal(await page.locator(".format-notes-track article").count(), 5);
           for (let i = 0; i < 7; i++) {
             assert(await page.locator(".feature-example h3").nth(i).innerText());

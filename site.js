@@ -51,32 +51,45 @@
   const loadProductImages = (scope) => scope.querySelectorAll("img[data-product-image]").forEach(applyProductImage);
   const updateProductImages = () => document.querySelectorAll("img[data-product-image][src]").forEach(applyProductImage);
 
-  // Sync dual-native comparison slots so real 2.0 screenshots drop in automatically once added to assets/product/.
-  const updateCompareSources = () => {
+  // Sync dual-native comparison slots on demand so real 2.0 captures never bloat first-screen bytes.
+  const applyCompareSlot = (slot, loadNow = false) => {
     const lang = root.dataset.language || "en";
-    document.querySelectorAll("[data-compare-platform]").forEach(slot => {
-      const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
-      const key = `compare-${plat}-${lang}`;
-      const expectedSrc = `/assets/product/${key}.webp`;
-      slot.dataset.compareSrc = expectedSrc;
-      const media = slot.querySelector("[data-compare-media]");
-      if (!media) return;
-      if (availableVariants.has(key)) {
-        let img = media.querySelector("img.compare-capture-image");
-        if (!img) {
-          img = document.createElement("img");
-          img.className = "compare-capture-image";
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.alt = "";
-          media.append(img);
-        }
-        img.src = expectedSrc;
-        media.classList.add("has-compare-capture");
-      } else {
-        media.classList.remove("has-compare-capture");
-      }
-    });
+    const plat = slot.dataset.comparePlatform === "macos" ? "macos" : "windows";
+    const key = `compare-${plat}-${lang}`;
+    const expectedSrc = `/assets/product/${key}.webp`;
+    slot.dataset.compareSrc = expectedSrc;
+    const media = slot.querySelector("[data-compare-media]");
+    if (!media) return;
+    const existing = media.querySelector("img.compare-capture-image");
+    if (!availableVariants.has(key)) {
+      if (existing) existing.remove();
+      media.classList.remove("has-compare-capture");
+      return;
+    }
+    if (!loadNow && !existing) return;
+    let img = existing;
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "compare-capture-image";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.alt = "";
+      media.append(img);
+    }
+    if (img.getAttribute("src") !== expectedSrc) img.src = expectedSrc;
+    media.classList.add("has-compare-capture");
+  };
+
+  const loadCompareImages = (scope = document) => {
+    if (!scope) return;
+    const slots = scope.matches?.("[data-compare-platform]")
+      ? [scope]
+      : [...scope.querySelectorAll("[data-compare-platform]")];
+    slots.forEach(slot => applyCompareSlot(slot, true));
+  };
+
+  const updateCompareSources = () => {
+    document.querySelectorAll("[data-compare-platform]").forEach(slot => applyCompareSlot(slot, false));
   };
 
   const syncPlatformCardContent = (platform) => {
@@ -156,6 +169,7 @@
     const compareStage = desktop?.querySelector(".desktop-compare-stage");
     if (compareStage) compareStage.setAttribute("aria-hidden", String(nextMode !== "compare"));
     if (nextMode === "compare") {
+      loadCompareImages(desktop);
       platformButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.platformButton === "compare")));
     } else {
       const activePlatform = root.dataset.platform === "macos" ? "macos" : "windows";
@@ -290,9 +304,12 @@
 
   // Desktop captures load on scene entry; reading-mode captures load near the viewport.
   const imageObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting && !document.body.classList.contains("story-motion")) loadProductImages(entry.target);
+    if (entry.isIntersecting && !document.body.classList.contains("story-motion")) {
+      loadProductImages(entry.target);
+      loadCompareImages(entry.target);
+    }
   }), { rootMargin: "250px" });
-  document.querySelectorAll(".settings-sheet, .feature-art:has([data-product-image])").forEach(element => imageObserver.observe(element));
+  document.querySelectorAll(".settings-sheet, .feature-art:has([data-product-image]), .local-pipeline").forEach(element => imageObserver.observe(element));
   document.querySelectorAll("[data-feature-jump]").forEach(button => button.addEventListener("click", () => {
     if (!document.body.classList.contains("story-motion")) {
       document.getElementById(button.getAttribute("aria-controls")).scrollIntoView({ behavior: "auto", block: "center" });
@@ -301,6 +318,7 @@
   window.vpasteSite = {
     translate,
     loadProductImages,
+    loadCompareImages,
     productSource,
     resolveProductSource,
     resolveMacDownloadUrl,

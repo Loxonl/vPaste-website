@@ -20,6 +20,7 @@
   };
   const prepareArtwork = (chapter) => {
     if (chapter === 4) window.vpasteSite.loadProductImages(story.querySelector(".settings-sheet"));
+    if (chapter === 5) window.vpasteSite.loadCompareImages?.(story.querySelector(".data-visual"));
     if (chapter === 1) loadArtwork(desktop.querySelector(`.desktop-platform--${document.documentElement.dataset.platform} img`));
   };
   platforms.addEventListener("click", () => {

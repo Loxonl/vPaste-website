@@ -51,7 +51,7 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
     await page.goto(base + "/zh/", { waitUntil: "networkidle" });
     assert.equal(await page.locator("html").getAttribute("data-language"), "zh", "Explicit routes override browser preference");
     const resources = await page.evaluate(() => performance.getEntriesByType("resource").map(r => ({ url: r.name.replace(location.origin, ""), bytes: r.encodedBodySize })));
-    assert(!resources.some(r => /settings-theme|search-(en|zh)|artwork/.test(r.url)), "Later chapter images do not load on the first screen");
+    assert(!resources.some(r => /settings-theme|search-(en|zh|windows|macos)|compare-|artwork/.test(r.url)), "Later chapter images do not load on the first screen");
     assert(!resources.some(r => /format-stack\.png|vpaste-logo\.png|brand-palettes|background-studies/.test(r.url)));
     assert(resources.reduce((sum, r) => sum + r.bytes, 0) < 500 * 1024, "First scene resources stay below 500 KiB, without relying on compression");
     for (const language of ["zh", "en"]) {
@@ -77,7 +77,7 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
         });
         assert(controls.every(r => r.px >= 13.9 && r.height >= 43.9 && r.bottom <= 658), "Readable labels and click targets: " + JSON.stringify({ language, n, controls }));
         if (n === 4) {
-          assert.equal(await page.locator(".settings-sheet img").getAttribute("src"), `/assets/product/settings-theme-${language}.webp`);
+          assert.equal(await page.locator(".settings-sheet img").getAttribute("src"), `/assets/product/settings-theme-windows-${language}.webp`);
           await page.locator(".settings-sheet img").evaluate(img => img.decode());
         }
         await page.screenshot({ path: path.join(output, `${language}-${n}.png`) });
@@ -163,7 +163,10 @@ const chapter = async (page, n) => { await page.locator(`[data-chapter-link="${n
       const v2Page = await browser.newPage({ viewport: { width: 1280, height: 720 }, locale: "zh-CN" });
       watch(v2Page);
       await v2Page.goto(base + "/zh/", { waitUntil: "networkidle" });
-      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "macos", "zh").src), "/assets/product/settings-theme-zh.webp");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "macos", "zh").src), "/assets/product/settings-theme-macos-zh.webp");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("settings-theme", "windows", "en").src), "/assets/product/settings-theme-windows-en.webp");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("compare", "macos", "zh").src), "/assets/product/compare-macos-zh.webp");
+      assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveProductSource("nonexistent-demo", "macos", "zh").src), "/assets/product/nonexistent-demo-zh.webp");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_aarch64.app.tar.gz" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-universal": { url: "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg" } })), "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_universal.dmg");
       assert.equal(await v2Page.evaluate(() => window.vpasteSite.resolveMacDownloadUrl({ "darwin-aarch64": { url: "https://evil.example.com/fake.dmg" } })), null);
