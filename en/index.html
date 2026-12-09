@@ -17,20 +17,20 @@
 <link rel="stylesheet" href="/motion-concepts.css">
 <link rel="stylesheet" href="/product-demos.css">
 <link rel="stylesheet" href="/site-background.css">
-<link rel="stylesheet" href="/site-theme.css?v=20261209-v2b">
+<link rel="stylesheet" href="/site-theme.css?v=20261209-v2c">
 <script defer="" src="/assets/vendor/gsap-3.15.0.min.js">
 </script>
-<script defer="" src="/site-copy.js?v=20261209-v2b">
+<script defer="" src="/site-copy.js?v=20261209-v2c">
 </script>
-<script defer="" src="/site.js?v=20261209-v2b">
+<script defer="" src="/site.js?v=20261209-v2c">
 </script>
-<script defer="" src="/story-icons.js">
+<script defer="" src="/story-icons.js?v=20261209-v2c">
 </script>
-<script defer="" src="/product-demos.js?v=20261209-v2b">
+<script defer="" src="/product-demos.js?v=20261209-v2c">
 </script>
 <script defer="" src="/site-background.js">
 </script>
-<script defer="" src="/motion-concepts.js?v=20261209-v2b">
+<script defer="" src="/motion-concepts.js?v=20261209-v2c">
 </script>
 <meta property="og:url" content="https://vpaste.app/en/">
 <meta property="og:site_name" content="vPaste">
@@ -256,23 +256,29 @@
 <div class="vp-app-window">
 <div class="vp-app-bar">
 <span class="vp-app-icon-button" data-product-control="search">
-<svg aria-hidden="true" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7">
-</circle>
-<path d="m20 20-4-4">
-</path>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-mac">
+</use>
 </svg>
 </span>
 <div class="vp-app-tabs">
 <span class="vp-app-tab is-active">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#all">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--fill vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-mac">
 </use>
 </svg>
 <b data-i18n="product.all">All</b>
 </span>
 <span class="vp-app-tab">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
+<svg class="vp-native-icon vp-native-icon--stroke" aria-hidden="true" viewBox="0 0 24 24">
 <use href="/assets/client-icons.svg#favorite">
 </use>
 </svg>
@@ -311,30 +317,45 @@
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="queue">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#queue">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-mac">
 </use>
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="settings">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#gear">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-mac">
 </use>
 </svg>
 </span>
 </div>
 <div class="vp-card-rail">
-<article class="vp-clip-card vp-clip-card--text ">
+<article class="vp-clip-card vp-clip-card--text vp-clip-card--focused">
 <header style="background:rgb(8, 66, 213);color:#fff">
 <span>
 <b data-i18n="product.text">Text</b>
 <small data-i18n="product.timeSeconds">A few seconds ago</small>
+</span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
 </span>
 <span class="vp-app-source vp-app-source--word">
 <img src="/assets/apps/word.svg" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.word">Microsoft Word</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-text-card">
 <strong data-i18n="product.textTitle">vPaste</strong>
@@ -364,11 +385,18 @@
 <b data-i18n="product.links">Links</b>
 <small data-i18n="product.timeHours">2 hours ago</small>
 </span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
+</span>
 <span class="vp-app-source vp-app-source--chrome">
 <img src="/assets/apps/chrome.webp" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.chrome">Google Chrome</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-link-card">
 <span class="vp-link-mark">
@@ -386,7 +414,7 @@
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--file ">
-<header style="background:#986100;color:#fff">
+<header>
 <span>
 <b data-i18n="product.files">Files</b>
 <small data-i18n="product.timeHoursLong">6 hours ago</small>
@@ -407,7 +435,7 @@
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--color ">
-<header style="background:#9f2d1e;color:#fff">
+<header>
 <span>
 <b data-i18n="product.colors">Colors</b>
 <small data-i18n="product.timeTenHours">10 hours ago</small>
@@ -419,14 +447,19 @@
 </header>
 <div class="vp-clip-card__body">
 <div class="vp-color-preview">
+<div class="vp-color-swatch">
 <span>#F24E1E</span>
+</div>
 </div>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--rich ">
 <header style="background:rgb(16, 124, 65);color:#fff">
 <span>
+<span class="vp-card-title-row">
 <b data-i18n="product.text">Text</b>
+<i class="vp-rich-badge" data-i18n="product.richBadge">Rich</i>
+</span>
 <small data-i18n="product.timeYesterday">Yesterday</small>
 </span>
 <span class="vp-app-source vp-app-source--excel">
@@ -483,23 +516,29 @@
 <div class="vp-app-window">
 <div class="vp-app-bar">
 <span class="vp-app-icon-button" data-product-control="search">
-<svg aria-hidden="true" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7">
-</circle>
-<path d="m20 20-4-4">
-</path>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-mac">
+</use>
 </svg>
 </span>
 <div class="vp-app-tabs">
 <span class="vp-app-tab is-active">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#all">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--fill vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-mac">
 </use>
 </svg>
 <b data-i18n="product.all">All</b>
 </span>
 <span class="vp-app-tab">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
+<svg class="vp-native-icon vp-native-icon--stroke" aria-hidden="true" viewBox="0 0 24 24">
 <use href="/assets/client-icons.svg#favorite">
 </use>
 </svg>
@@ -538,30 +577,45 @@
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="queue">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#queue">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-mac">
 </use>
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="settings">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#gear">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-mac">
 </use>
 </svg>
 </span>
 </div>
 <div class="vp-card-rail">
-<article class="vp-clip-card vp-clip-card--text ">
+<article class="vp-clip-card vp-clip-card--text vp-clip-card--focused">
 <header style="background:rgb(8, 66, 213);color:#fff">
 <span>
 <b data-i18n="product.text">Text</b>
 <small data-i18n="product.timeSeconds">A few seconds ago</small>
+</span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
 </span>
 <span class="vp-app-source vp-app-source--word">
 <img src="/assets/apps/word.svg" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.word">Microsoft Word</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-text-card">
 <strong data-i18n="product.textTitle">vPaste</strong>
@@ -591,11 +645,18 @@
 <b data-i18n="product.links">Links</b>
 <small data-i18n="product.timeHours">2 hours ago</small>
 </span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
+</span>
 <span class="vp-app-source vp-app-source--chrome">
 <img src="/assets/apps/chrome.webp" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.chrome">Google Chrome</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-link-card">
 <span class="vp-link-mark">
@@ -613,7 +674,7 @@
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--file ">
-<header style="background:#986100;color:#fff">
+<header>
 <span>
 <b data-i18n="product.files">Files</b>
 <small data-i18n="product.timeHoursLong">6 hours ago</small>
@@ -634,7 +695,7 @@
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--color ">
-<header style="background:#9f2d1e;color:#fff">
+<header>
 <span>
 <b data-i18n="product.colors">Colors</b>
 <small data-i18n="product.timeTenHours">10 hours ago</small>
@@ -646,14 +707,19 @@
 </header>
 <div class="vp-clip-card__body">
 <div class="vp-color-preview">
+<div class="vp-color-swatch">
 <span>#F24E1E</span>
+</div>
 </div>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--rich ">
 <header style="background:rgb(16, 124, 65);color:#fff">
 <span>
+<span class="vp-card-title-row">
 <b data-i18n="product.text">Text</b>
+<i class="vp-rich-badge" data-i18n="product.richBadge">Rich</i>
+</span>
 <small data-i18n="product.timeYesterday">Yesterday</small>
 </span>
 <span class="vp-app-source vp-app-source--excel">
@@ -909,23 +975,29 @@ one shortcut away</h2>
 <div class="scene-history">
 <div class="vp-app-bar">
 <span class="vp-app-icon-button" data-product-control="search">
-<svg aria-hidden="true" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7">
-</circle>
-<path d="m20 20-4-4">
-</path>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-mac">
+</use>
 </svg>
 </span>
 <div class="vp-app-tabs">
 <span class="vp-app-tab is-active">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#all">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--fill vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-mac">
 </use>
 </svg>
 <b data-i18n="product.all">All</b>
 </span>
 <span class="vp-app-tab">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
+<svg class="vp-native-icon vp-native-icon--stroke" aria-hidden="true" viewBox="0 0 24 24">
 <use href="/assets/client-icons.svg#favorite">
 </use>
 </svg>
@@ -964,30 +1036,45 @@ one shortcut away</h2>
 </span>
 </div>
 <span class="vp-app-icon-button" data-product-control="queue">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#queue">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-mac">
 </use>
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="settings">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#gear">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-mac">
 </use>
 </svg>
 </span>
 </div>
 <div class="scene-cards vp-product-surface">
-<article class="vp-clip-card vp-clip-card--text ">
+<article class="vp-clip-card vp-clip-card--text vp-clip-card--focused">
 <header style="background:rgb(8, 66, 213);color:#fff">
 <span>
 <b data-i18n="product.text">Text</b>
 <small data-i18n="product.timeSeconds">A few seconds ago</small>
+</span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
 </span>
 <span class="vp-app-source vp-app-source--word">
 <img src="/assets/apps/word.svg" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.word">Microsoft Word</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-text-card">
 <strong data-i18n="product.textTitle">vPaste</strong>
@@ -1017,11 +1104,18 @@ one shortcut away</h2>
 <b data-i18n="product.links">Links</b>
 <small data-i18n="product.timeHours">2 hours ago</small>
 </span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
+</span>
 <span class="vp-app-source vp-app-source--chrome">
 <img src="/assets/apps/chrome.webp" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.chrome">Google Chrome</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-link-card">
 <span class="vp-link-mark">
@@ -1061,7 +1155,10 @@ one shortcut away</h2>
 <article class="vp-clip-card vp-clip-card--rich ">
 <header style="background:rgb(16, 124, 65);color:#fff">
 <span>
+<span class="vp-card-title-row">
 <b data-i18n="product.text">Text</b>
+<i class="vp-rich-badge" data-i18n="product.richBadge">Rich</i>
+</span>
 <small data-i18n="product.timeYesterday">Yesterday</small>
 </span>
 <span class="vp-app-source vp-app-source--excel">
@@ -1280,13 +1377,30 @@ one shortcut away</h2>
 <figure class="feature-example" data-feature-example="5" id="feature-example-5">
 <div class="feature-art">
 <div class="scene-queue">
-<div class="scene-query">
-<img src="/assets/vpaste-logo.webp" width="24" height="24" alt="" decoding="async">
+<div class="scene-query scene-queue-head">
+<span class="scene-queue-close" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+<path d="M18 6 6 18M6 6l12 12">
+</path>
+</svg>
+</span>
+<div class="scene-queue-title">
 <b data-i18n="usecases.queue">Paste queue</b>
-<span>4 / 100</span>
+<span class="scene-queue-pill">4 / 100</span>
+</div>
+<span class="scene-queue-actions" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16">
+</path>
+</svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+</path>
+</svg>
+</span>
 </div>
 <ol>
-<li>
+<li class="is-next">
 <span aria-hidden="true">⠿</span>
 <strong data-i18n="demo.value.email">hello@example.com</strong>
 <small data-i18n="demo.queueNext">Next up</small>
@@ -1744,17 +1858,24 @@ never uploaded</h2>
 </div>
 <figure class="data-visual">
 <div class="local-reading-cards" aria-hidden="true">
-<article class="vp-clip-card vp-clip-card--text ">
+<article class="vp-clip-card vp-clip-card--text vp-clip-card--focused">
 <header style="background:rgb(8, 66, 213);color:#fff">
 <span>
 <b data-i18n="product.text">Text</b>
 <small data-i18n="product.timeSeconds">A few seconds ago</small>
+</span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
 </span>
 <span class="vp-app-source vp-app-source--word">
 <img src="/assets/apps/word.svg" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.word">Microsoft Word</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-text-card">
 <strong data-i18n="product.textTitle">vPaste</strong>
@@ -1784,11 +1905,18 @@ never uploaded</h2>
 <b data-i18n="product.links">Links</b>
 <small data-i18n="product.timeHours">2 hours ago</small>
 </span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
+</span>
 <span class="vp-app-source vp-app-source--chrome">
 <img src="/assets/apps/chrome.webp" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.chrome">Google Chrome</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-link-card">
 <span class="vp-link-mark">
@@ -1806,7 +1934,7 @@ never uploaded</h2>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--file ">
-<header style="background:#986100;color:#fff">
+<header>
 <span>
 <b data-i18n="product.files">Files</b>
 <small data-i18n="product.timeHoursLong">6 hours ago</small>
@@ -1827,7 +1955,7 @@ never uploaded</h2>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--color ">
-<header style="background:#9f2d1e;color:#fff">
+<header>
 <span>
 <b data-i18n="product.colors">Colors</b>
 <small data-i18n="product.timeTenHours">10 hours ago</small>
@@ -1839,14 +1967,19 @@ never uploaded</h2>
 </header>
 <div class="vp-clip-card__body">
 <div class="vp-color-preview">
+<div class="vp-color-swatch">
 <span>#F24E1E</span>
+</div>
 </div>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--rich ">
 <header style="background:rgb(16, 124, 65);color:#fff">
 <span>
+<span class="vp-card-title-row">
 <b data-i18n="product.text">Text</b>
+<i class="vp-rich-badge" data-i18n="product.richBadge">Rich</i>
+</span>
 <small data-i18n="product.timeYesterday">Yesterday</small>
 </span>
 <span class="vp-app-source vp-app-source--excel">
@@ -1968,23 +2101,29 @@ never uploaded</h2>
 <div class="vp-app-window">
 <div class="vp-app-bar">
 <span class="vp-app-icon-button" data-product-control="search">
-<svg aria-hidden="true" viewBox="0 0 24 24">
-<circle cx="11" cy="11" r="7">
-</circle>
-<path d="m20 20-4-4">
-</path>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#search-mac">
+</use>
 </svg>
 </span>
 <div class="vp-app-tabs">
 <span class="vp-app-tab is-active">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#all">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--fill vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#all-mac">
 </use>
 </svg>
 <b data-i18n="product.all">All</b>
 </span>
 <span class="vp-app-tab">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
+<svg class="vp-native-icon vp-native-icon--stroke" aria-hidden="true" viewBox="0 0 24 24">
 <use href="/assets/client-icons.svg#favorite">
 </use>
 </svg>
@@ -2023,30 +2162,45 @@ never uploaded</h2>
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="queue">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#queue">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#queue-mac">
 </use>
 </svg>
 </span>
 <span class="vp-app-icon-button" data-product-control="settings">
-<svg class="vp-native-icon" aria-hidden="true" viewBox="0 0 24 24">
-<use href="/assets/client-icons.svg#gear">
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-win" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-win">
+</use>
+</svg>
+<svg class="vp-native-icon vp-native-icon--stroke vp-icon-mac" aria-hidden="true" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#gear-mac">
 </use>
 </svg>
 </span>
 </div>
 <div class="vp-card-rail">
-<article class="vp-clip-card vp-clip-card--text ">
+<article class="vp-clip-card vp-clip-card--text vp-clip-card--focused">
 <header style="background:rgb(8, 66, 213);color:#fff">
 <span>
 <b data-i18n="product.text">Text</b>
 <small data-i18n="product.timeSeconds">A few seconds ago</small>
+</span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
 </span>
 <span class="vp-app-source vp-app-source--word">
 <img src="/assets/apps/word.svg" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.word">Microsoft Word</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-text-card">
 <strong data-i18n="product.textTitle">vPaste</strong>
@@ -2076,11 +2230,18 @@ never uploaded</h2>
 <b data-i18n="product.links">Links</b>
 <small data-i18n="product.timeHours">2 hours ago</small>
 </span>
+<span class="vp-card-star" aria-hidden="true">
+<svg class="vp-native-icon vp-native-icon--fill" viewBox="0 0 24 24">
+<use href="/assets/client-icons.svg#star-filled">
+</use>
+</svg>
+</span>
 <span class="vp-app-source vp-app-source--chrome">
 <img src="/assets/apps/chrome.webp" alt="" decoding="async">
 <em class="sr-only" data-i18n="product.chrome">Google Chrome</em>
 </span>
 </header>
+<span class="vp-card-tag" data-i18n="product.project">Project</span>
 <div class="vp-clip-card__body">
 <div class="vp-link-card">
 <span class="vp-link-mark">
@@ -2098,7 +2259,7 @@ never uploaded</h2>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--file ">
-<header style="background:#986100;color:#fff">
+<header>
 <span>
 <b data-i18n="product.files">Files</b>
 <small data-i18n="product.timeHoursLong">6 hours ago</small>
@@ -2119,7 +2280,7 @@ never uploaded</h2>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--color ">
-<header style="background:#9f2d1e;color:#fff">
+<header>
 <span>
 <b data-i18n="product.colors">Colors</b>
 <small data-i18n="product.timeTenHours">10 hours ago</small>
@@ -2131,14 +2292,19 @@ never uploaded</h2>
 </header>
 <div class="vp-clip-card__body">
 <div class="vp-color-preview">
+<div class="vp-color-swatch">
 <span>#F24E1E</span>
+</div>
 </div>
 </div>
 </article>
 <article class="vp-clip-card vp-clip-card--rich ">
 <header style="background:rgb(16, 124, 65);color:#fff">
 <span>
+<span class="vp-card-title-row">
 <b data-i18n="product.text">Text</b>
+<i class="vp-rich-badge" data-i18n="product.richBadge">Rich</i>
+</span>
 <small data-i18n="product.timeYesterday">Yesterday</small>
 </span>
 <span class="vp-app-source vp-app-source--excel">
