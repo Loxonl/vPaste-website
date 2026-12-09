@@ -1,19 +1,19 @@
 {
-  "version": "1.7.0",
+  "version": "2.0.0",
   "notes": "",
-  "pub_date": "2026-11-04T05:01:46Z",
+  "pub_date": "2026-12-09T01:37:07Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSMEdlRDRGUURWUU44aE5va3FYZkFyN1pBN1piNmQ0Qmc2NjJaRXVwZk9Ec1AzbVlISEx3VURkVU9aa0s3dDB4eUdIMTkvUTRJOEtPclBvNDV5TlJXc2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNzY4MzQ2CWZpbGU6dlBhc3RlXzEuNy4wX3dpbmRvd3NfeDY0X3NldHVwLmV4ZQo2cWVOQ1ZIUnFoM0pEMDBWNWFpUlJjWVJtWElUdTZKZWo2UDhIY09PNEptUWFHcWtDdEgyN2duUEIyTkMrcEFBVkxoV2JXY1p0UGFBUFNXSlErSXhEdz09Cg==",
-      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v1.7.0/vPaste_1.7.0_windows_x64_setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSMFBwQitCWnZKWnZTSlVrdDNHR3hVRUQrOERMVW9GQzdLVWJwOVVSRVZSalhIRXVsK1ZxSGVETDVpZFJiTW9iZW4wRXNsM3hoN0xiUzBidG41U0lqYVFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzgwMTk0CWZpbGU6dlBhc3RlXzIuMC4wX3dpbmRvd3NfeDY0X3NldHVwLmV4ZQpYMlJ6UWpwdlVUckpld0ZMaHdvaUswU1Q1ZkxFUUxkcXJIclRuNldaT1NFbzhkZE1DaWtSUExhRWZISi83clhPY29zbTFISDNtc0w1b3oyZHZzVUJEdz09Cg==",
+      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_windows_x64_setup.exe"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSMEtiNDFYRUJxanBkSUtVamZJOElodXlBRWJlbHVwUHJGWWJNR0hjaDFoZmpUSUphdlFJVHByd2J5L0tXdGN2MlVMaWNQeGtmTG1ycm96YktNcVZkWndBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNzY4MjE1CWZpbGU6dlBhc3RlLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMApTMFhPbzBwUkdtR0szRXlqZFJRaXdrdVdDSnR2dFU2TEpsOVBSTWEvVTNERTNqS1dsTElYTjdPZTBiSUFCQnd0U09JbkV1U2FHMVB1Y3VONWU3RFJEUT09Cg==",
-      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v1.7.0/vPaste_1.7.0_macos_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSME5GUlAxZWVpMGl6ZHJRemRiU3pMekZrdG1McEhjczRlTW0yN3pwY0Z3WXJURk9laks3SDRaamgxVExiK2Z1WW0vZTBxa3RoK2J6Y2xVRXBnRWh1dFFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Nzc5NDM0CWZpbGU6dlBhc3RlLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjAuMApqUkFoc0Zvc0tCVTNJOHNyNkx6WldEdUx1SGlGRXNBK09lN01iS1ByOEtra1B5UUd0MEliR3lzOE04K01OaE9URnJDM0ZFMTlwVzVRWXBxaFplVUhBQT09Cg==",
+      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSMEFlM2k4dWFJZGhJY3RTaEtLM2ZBSkhpa0REa1ZCOHB3dE1LVWowUjd0UXduVjd3SHFiUm1RTmVQWkZlc3BXRzVicVBFalFMdmtRTTFIMTdpS1ZLSmdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzNzY4MTcwCWZpbGU6dlBhc3RlLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjcuMApLS1hCNEFWS3FjOFA2cng2NG15bE1rM1Bjb2xGdFZENTAvaGlaMEpkVGhhbE9BV0duNzYyQlBZSnVmam93YzI2dTYyUTJZVDVIM214alYzb1RMMkRCUT09Cg==",
-      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v1.7.0/vPaste_1.7.0_macos_x86_64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQ0d6Q1BZU1JSMENQREMyR0dnSHVKM2FDWTJOaHVjUjZVd1ozaFlkcnZTQU9qZ1BQSUNrb0xqQVc0Kzl6K2hrc1hwbnFkRWo2RlhFTGtvbDRQOWNaa1c1OUNyQ0t4MEE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Nzc5MTA3CWZpbGU6dlBhc3RlLmFwcC50YXIuZ3oJdmVyc2lvbjoyLjAuMApkYmVBbmpHa0M2ZTE0YWl5cUVuS2lFS250aUdKbm53QkpkaFZyUE5sRDVMdjcyektRZlcyYWR5U0hnaXRuRnlxbDVsU0tScjZucFNDWUdRcFo2UGpBUT09Cg==",
+      "url": "https://github.com/Loxonl/vPaste-desktop/releases/download/v2.0.0/vPaste_2.0.0_macos_x86_64.app.tar.gz"
     }
   }
 }
