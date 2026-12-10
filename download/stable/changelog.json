@@ -3,6 +3,270 @@
   "channel": "stable",
   "releases": [
     {
+      "version": "2.0.1",
+      "publishedAt": "2026-12-10T04:30:20Z",
+      "notes": {
+        "en": [
+          {
+            "type": "note",
+            "title": "About this changelog (v2.0.1 + v2.0.0)",
+            "text": "Because v2.0.0 did not automatically show in-app release notes when upgrading from v1.7.0 and earlier, v2.0.1 fixes that upgrade detection and includes the full v2.0.0 major release highlights so users upgrading directly from v1.x can review all v2.0 changes in one place"
+          },
+          {
+            "type": "note",
+            "title": "Major native rewrite",
+            "text": "Export a .vphistory backup in Settings before upgrading from v1.x to the native Windows and macOS panels"
+          },
+          {
+            "type": "note",
+            "title": "Windows App Runtime & fallback",
+            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+. Supported Windows 10 builds starting at 1709 fall back to WebView if the OS or runtime does not meet those requirements. Quit vPaste and launch with --main-ui=webview to select WebView manually",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows signature",
+            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "macOS compatibility",
+            "text": "Supports macOS 11.0 and later on Apple silicon and Intel (Developer ID signed and notarized). Liquid Glass requires macOS 26 or later. macOS 11–15 uses native frosted glass (NSVisualEffectView) and a compatibility toolbar"
+          },
+          {
+            "type": "note",
+            "title": "Previous stable (v1.7.0)",
+            "text": "History storage is compatible with v1.7.0. To roll back on Windows, uninstall v2.0.1 first to bypass the installer downgrade block. Uninstalling preserves user data by default"
+          },
+          {
+            "type": "note",
+            "title": "RC users (v2.0.0-rc.*)",
+            "text": "If you use a v2.0.0-rc.* build such as v2.0.0-rc.8, install v2.0.1 over your existing setup to switch to the stable channel"
+          },
+          {
+            "type": "feature",
+            "title": "macOS native panel & Liquid Glass",
+            "text": "Native AppKit and SwiftUI bottom main panel, menu bar menu, paste queue, and tab editor, featuring Liquid Glass materials and a pill toolbar on macOS 26+, seamless activation over fullscreen Spaces, and Reduce Transparency accessibility support"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI 3 native panel",
+            "text": "Native Windows x64 WinUI 3 interface covering the main dock, Fluent tray popup menu, native paste queue, image zoom and OCR reader, plain-text editor, tag manager, and onboarding guide with responsive micro-interactions",
+            "platform": "windows"
+          },
+          {
+            "type": "feature",
+            "title": "Image OCR",
+            "text": "On-device text recognition for clipboard images with side-by-side editable OCR comparison and full-text search across recognized image text in history"
+          },
+          {
+            "type": "feature",
+            "title": "In-app changelog",
+            "text": "Post-update bilingual release notes and an in-app version history viewer under Settings → About → Changelog"
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI 3 light-mode appearance",
+            "text": "Refined the default Windows WinUI 3 light-mode frosted acrylic backdrop, translucent white header gradient, and 90%-opacity cards with SystemDefault card borders while keeping Dark and High Contrast themes native",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI 3 material tuner",
+            "text": "A debug build launched with --dev-mode can adjust WinUI backdrop materials for testing",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "Project README",
+            "text": "The English and Chinese READMEs show the native Windows and macOS panels in their banners"
+          },
+          {
+            "type": "improvement",
+            "title": "Memory footprint",
+            "text": "Replacing the resident WebView main panel with native WinUI 3 and AppKit/SwiftUI panels reduces typical idle and active memory usage from often approaching or exceeding 1 GB down to roughly ~100 MB, loading WebView strictly on demand (and destroying it on close) for Settings and rich-text, PDF, or live webpage previews"
+          },
+          {
+            "type": "improvement",
+            "title": "Rapid deletion & undo",
+            "text": "Both native main panels support rapid sequential history deletion, single-item removal with one-click undo, and streamlined direct paste queue exit"
+          },
+          {
+            "type": "improvement",
+            "title": "Drag-out & link previews",
+            "text": "Automatically hides the main panel when dragging a history card out to external apps and improves link preview scheduling so slow pages no longer block neighboring cards"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS packaging baseline",
+            "text": "Published macOS releases are built on macos-26 (Xcode 26.5 / SDK 26.5) for native Liquid Glass support while preserving the macOS 11.0+ minimum compatibility floor"
+          },
+          {
+            "type": "fix",
+            "title": "Upgrade release notes from v1.x",
+            "text": "Fixed upgrades from v1.7.0 and earlier profiles not automatically showing the in-app release notes dialog on first launch, and ensured the dialog displays the upgrade heading while preserving fresh-install and Settings behavior"
+          },
+          {
+            "type": "fix",
+            "title": "macOS native onboarding",
+            "text": "Wired the native SwiftUI onboarding flow on macOS for both Settings → General → User guide and first-run startup, with real custom-tab persistence, completion tracking, and focus restoration"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 3 startup state sync",
+            "text": "Fixed a startup initialization race where the initial WinUI appState snapshot could be dropped before app state was ready, so the initial update status and developer toolbar state arrive reliably",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI previews, queue & display scaling",
+            "text": "Fixed slow link previews stalling subsequent cards, preview window closing edge cases, paste queue thumbnails, tag emoji picker scrolling, and window drift across mixed-DPI and multi-monitor setups",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "macOS native panel & shortcuts",
+            "text": "Fixed clipboard source attribution when copying while vPaste is frontmost, physical key-code resolution when recording Option shortcuts, fullscreen Space activation, PDF Escape dismissal, and pending preview cancellation"
+          },
+          {
+            "type": "fix",
+            "title": "Link & image preview reliability",
+            "text": "Fixed HTTP/2 negotiation for link previews on Windows and macOS, rejected corrupt PNG pixel data before publishing previews, and hid empty link preview placeholders when link previews are disabled"
+          }
+        ],
+        "zh": [
+          {
+            "type": "note",
+            "title": "关于本版更新日志（含 v2.0.0 完整内容）",
+            "text": "由于 v2.0.0 尚未适配从 v1.7.0 及更早版本升级时的更新日志自动弹出，v2.0.1 已修复该问题并在本版更新日志与 GitHub Release 说明中一并附上 v2.0.0 大版本的完整更新内容，方便尚未升级到 2.0 的用户直接查看"
+          },
+          {
+            "type": "note",
+            "title": "重大架构重构提醒",
+            "text": "v2.0.1 延续 v2.0 双端跨代原生重构版本，建议从 v1.x 升级前先在设置中导出 .vphistory 历史归档做好备份"
+          },
+          {
+            "type": "note",
+            "title": "Windows App Runtime 与回退",
+            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；低版本 Windows 10（1709+）或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows 签名",
+            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "macOS 版本兼容",
+            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）效果需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）与兼容工具栏"
+          },
+          {
+            "type": "note",
+            "title": "上一稳定版兜底（v1.7.0）",
+            "text": "数据层保持向后兼容，若旧环境无法正常运行可下载上一个稳定版 v1.7.0；Windows 因安装器阻止直接降级，回退前请先卸载 v2.0.1（默认保留数据）再安装 v1.7.0"
+          },
+          {
+            "type": "note",
+            "title": "RC 测试用户升级提醒",
+            "text": "正在使用 v2.0.0-rc.*（如 v2.0.0-rc.8）的用户不会通过 RC 通道自动收到正式版推送，请手动下载安装 v2.0.1 正式版覆盖升级以切回 stable 通道"
+          },
+          {
+            "type": "feature",
+            "title": "macOS 原生界面与液态玻璃",
+            "text": "全新 AppKit / SwiftUI 原生底部主面板、状态栏菜单、原生粘贴队列与标签页编辑器，在 macOS 26+ 呈现液态玻璃（Liquid Glass）材质与胶囊工具栏，支持全屏 Space 无感呼出及「降低透明度」无障碍适配"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI 3 原生界面",
+            "text": "Windows x64 主面板、托盘右键菜单、原生粘贴队列、图片缩放/OCR 阅读器、原生纯文本编辑器、标签管理与引导页全面迁入 WinUI 3，呈现原生 Fluent 质感与顺滑微交互",
+            "platform": "windows"
+          },
+          {
+            "type": "feature",
+            "title": "本地图片 OCR",
+            "text": "本地识别剪贴板图片文字，支持对照原图侧栏编辑识别结果，并在历史记录中直接全文搜索图片文字"
+          },
+          {
+            "type": "feature",
+            "title": "应用内更新日志",
+            "text": "支持版本更新后弹出双语更新摘要，并可随时在「设置 → 关于 → 更新日志」查看版本变更记录"
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI 3 浅色模式外观",
+            "text": "优化 Windows WinUI 3 浅色模式默认轻雾亚克力背景、半透明白色渐变顶栏与 90% 不透明度卡片，并将浅色卡片描边恢复为系统默认（SystemDefault），深色与高对比度模式保持原生外观",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "WinUI 3 材质调试",
+            "text": "通过 --dev-mode 启动调试版后，可以调整 WinUI 背景材质以便测试",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "项目 README",
+            "text": "中英文 README 的横幅现已展示 Windows 和 macOS 原生主面板"
+          },
+          {
+            "type": "improvement",
+            "title": "日常内存占用",
+            "text": "双端原生主面板取代常驻 WebView 后，日常运行与后台驻留内存从此前常驻 WebView 动辄接近或超过 1 GB 大幅降至基本稳定在约 100 MB 左右；仅设置页及富文本/PDF/网页预览等个别辅助页面按需保留 WebView，关闭即销毁"
+          },
+          {
+            "type": "improvement",
+            "title": "快速连续删除与撤销",
+            "text": "双端原生主面板均支持快速连续删除历史记录与单条移除后一键撤销，粘贴队列退出流程更加顺畅直接"
+          },
+          {
+            "type": "improvement",
+            "title": "卡片拖出与链接预览",
+            "text": "向外部应用拖出历史卡片时自动收起主面板以减少遮挡，并优化非阻塞链接预览调度，避免慢速网页拖慢其他卡片加载"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS 打包与兼容基线",
+            "text": "macOS 正式发布包基于 macos-26（Xcode 26.5 / SDK 26.5）构建以原生呈现液态玻璃，同时保留最低 macOS 11.0 兼容支持"
+          },
+          {
+            "type": "fix",
+            "title": "从 v1.x 升级的更新日志展示",
+            "text": "修复从 v1.7.0 及更早版本升级后首次启动不自动弹出应用内更新日志的问题，并确保旧版升级时正确显示「已更新到 vX.Y.Z」标题，同时保留全新安装与设置页手动查看体验"
+          },
+          {
+            "type": "fix",
+            "title": "macOS 原生使用向导",
+            "text": "在 macOS 默认原生模式下打通「设置 → 通用 → 使用向导」与首次启动引导流程，支持原生 SwiftUI 引导页与真实自定义标签页持久化、完成状态记录及焦点恢复"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 3 启动状态同步",
+            "text": "修复 Windows WinUI 3 启动期 appState 初始化竞态导致初始快照被丢弃的问题，确保启动时的初始更新状态和开发者工具栏状态可靠送达",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 预览、队列与多屏缩放",
+            "text": "修复慢速链接阻塞后续预览调度、预览窗口关闭异常、粘贴队列缩略图显示、标签 Emoji 列表滚动以及混合 DPI 与多显示器下的窗口偏移问题",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "macOS 原生面板与快捷键",
+            "text": "修复 vPaste 位于前台时的剪贴板来源归属、录制 Option 快捷键时的物理键码识别、全屏 Space 呼出切屏、PDF 预览 Esc 关闭及主面板关闭时未取消待处理预览的问题"
+          },
+          {
+            "type": "fix",
+            "title": "链接与图片预览稳定性",
+            "text": "修复 Windows 与 macOS 链接预览的 HTTP/2 协商问题，拦截损坏的 PNG 像素数据，并在关闭链接预览时隐藏空白占位符"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.0.0",
       "publishedAt": "2026-12-09T01:08:12Z",
       "notes": {
