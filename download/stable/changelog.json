@@ -3,6 +3,205 @@
   "channel": "stable",
   "releases": [
     {
+      "version": "2.1.0",
+      "publishedAt": "2026-12-18T08:34:43Z",
+      "preserveNoteOrder": true,
+      "notes": {
+        "en": [
+          {
+            "type": "note",
+            "title": "v2.0 native architecture series (for v1.x upgraders)",
+            "text": "vPaste 2.0 is a full native UI rewrite—Windows WinUI 3 and macOS AppKit / SwiftUI with macOS 26 Liquid Glass—delivering faster startup, native system visuals, and typical memory usage reduced from ~1 GB to ~100 MB; if upgrading from v1.x, export a .vphistory backup in Settings first, and keep v1.7.0 available as the previous 1.x fallback"
+          },
+          {
+            "type": "feature",
+            "title": "Pinned cards",
+            "text": "Pin or unpin individual history cards from the card menu, hover pin button, or with P across Windows, macOS, and WebView; pinned cards stay at the top of history and search, survive repeat copies, and are exempt from auto-cleanup limits"
+          },
+          {
+            "type": "feature",
+            "title": "Windows high-accuracy image OCR",
+            "text": "Added an optional on-demand local PP-OCRv5 engine alongside the default system OCR in Windows General Settings, plus a Recognize again button in the image text view"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI 3 panel transparency",
+            "text": "Added a Panel transparency slider with live preview under Settings → General → Personalization on Windows WinUI 3, adapting automatically when High Contrast or system transparency effects change",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "In-app release notes order",
+            "text": "The upgrade window and Settings → About → Release notes now preserve the exact section and bullet order written on GitHub"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS app icon",
+            "text": "Adjusted the macOS app icon margins and continuous rounded corners to align cleanly with standard Dock and Finder icons"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS panel keyboard navigation",
+            "text": "Added ⌘F search, Option+A / Option+F tab switching, F2 card editing, temporary ⌥1–9 quick-input badges, and keyboard reordering in the paste queue"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 3 hotkey focus & click-outside dismissal",
+            "text": "Fixed WinUI 3 main panel sometimes failing to claim Windows foreground focus on hotkey summon—which prevented dismissing the panel on the first click outside—by upgrading background activation with Foreground Lock fallback, keeping hotkey dispatch synchronous on the main thread, and adding an inactive-state outside-click fallback for elevated windows",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "Windows Win+V shortcut recording & wake",
+            "text": "Fixed stuck media/IME/lock-key async states or missed WM_KEYUP events (such as across UAC prompts or lock screens) silently blocking Win+V shortcut recording and panel summon"
+          },
+          {
+            "type": "fix",
+            "title": "Windows & core stability",
+            "text": "Hardened 14 Windows WinUI 3 and shared Rust crash, hang, and high-memory paths—covering startup, resize, acrylic backdrop, exit teardown, file icons, special characters in file URLs, atomic config writes, search index self-healing, and bounded link previews—falling back safely to WebView instead of crashing"
+          },
+          {
+            "type": "fix",
+            "title": "Windows OCR window & cache",
+            "text": "Fixed the first click on image OCR sometimes failing to open the reader window on Windows, automatically re-recognized historical images cached by a different engine, and streamlined the OCR engine selector in Settings"
+          },
+          {
+            "type": "fix",
+            "title": "macOS paste delivery & capture",
+            "text": "Fixed native-panel auto-paste into sandboxed apps such as WeChat by releasing key focus immediately and posting HID ⌘V after close, and prevented stale pastes after a new copy or reopened panel"
+          },
+          {
+            "type": "fix",
+            "title": "macOS image OCR",
+            "text": "Raised the Vision OCR cold-compile timeout to 60 seconds and added silent startup warm-up so first-time image recognition no longer times out repeatedly"
+          },
+          {
+            "type": "fix",
+            "title": "Global shortcuts & macOS editor keys",
+            "text": "Fixed shortcut edits dropping existing bindings on conflict or registration failure, preserved undo/redo and Return paste in the macOS panel, and stopped modified Backspace/Delete from removing cards"
+          },
+          {
+            "type": "note",
+            "title": "Windows App Runtime & fallback",
+            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+; Windows 10 1709+ or systems without the runtime fall back automatically to WebView, and you can quit vPaste and launch with --main-ui=webview anytime",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows signature",
+            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "macOS compatibility",
+            "text": "Supports macOS 11.0+ on Apple silicon and Intel (Developer ID signed and notarized); Liquid Glass requires macOS 26+, while macOS 11–15 automatically uses native frosted glass (NSVisualEffectView)"
+          },
+          {
+            "type": "note",
+            "title": "Rollback & previous stable (v1.7.0 / v2.0.1)",
+            "text": "History storage remains compatible with v1.7.0 (last 1.x stable) and v2.0.1; on Windows, uninstall v2.1.0 first (user data is kept by default) before installing an older version because the installer blocks direct downgrades"
+          }
+        ],
+        "zh": [
+          {
+            "type": "note",
+            "title": "v2.0 原生架构系列说明（给 v1.x 升级用户）",
+            "text": "vPaste 2.0 系列已完成双端原生重构——Windows 采用 WinUI 3 原生界面，macOS 采用 AppKit / SwiftUI 原生架构并适配 macOS 26 液态玻璃（Liquid Glass），启动更快、日常内存从约 1 GB 降至约 100 MB、呈现系统级视觉质感；从 v1.x 升级建议先在设置中导出 .vphistory 备份，若遇兼容问题可随时回退至上一 1.x 稳定版 v1.7.0"
+          },
+          {
+            "type": "feature",
+            "title": "单张卡片置顶",
+            "text": "Windows、macOS 与 WebView 均支持通过卡片菜单、悬停置顶按钮或按 P 键置顶/取消置顶单条记录；置顶卡片固定排在历史与搜索最前，重复复制保持置顶且不受自动清理上限影响"
+          },
+          {
+            "type": "feature",
+            "title": "Windows 高精度图片 OCR",
+            "text": "在 Windows「设置 → 通用」中新增可选的本地高精度 PP-OCRv5 模型（按需离线下载，默认仍为系统识别），并在图片文字视图新增「重新识别」按钮"
+          },
+          {
+            "type": "feature",
+            "title": "WinUI 3 面板通透度",
+            "text": "Windows WinUI 3 主面板在「设置 → 通用 → 个性化」新增「面板通透度」滑块并支持拖动实时预览，在高对比度或关闭系统透明效果时自动适配",
+            "platform": "windows"
+          },
+          {
+            "type": "improvement",
+            "title": "应用内更新日志顺序",
+            "text": "升级弹窗与「设置 → 关于 → 更新日志」现已严格按 GitHub Release 编写顺序展示分类与条目"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS 应用图标",
+            "text": "调整 macOS 应用图标外边距与连续圆角，使其在程序坞（Dock）与访达（Finder）中与系统原生图标保持一致"
+          },
+          {
+            "type": "improvement",
+            "title": "macOS 面板键盘操作",
+            "text": "新增 ⌘F 搜索、Option+A / Option+F 切换全部与收藏、F2 编辑卡片、快速输入时显示 ⌥1–9 临时编号提示，以及粘贴队列键盘排序"
+          },
+          {
+            "type": "fix",
+            "title": "WinUI 3 快捷键呼出焦点与点击外部关闭",
+            "text": "修复 WinUI 3 主面板通过快捷键呼出时偶发未获得 Windows 前台焦点、导致首次点击窗口外部无法关闭的问题，补齐前台锁破锁激活回退、主线程同步派发及管理员窗口场景的外部点击兜底",
+            "platform": "windows"
+          },
+          {
+            "type": "fix",
+            "title": "Windows Win+V 快捷键录制与呼出",
+            "text": "修复多媒体键/IME/锁定键幽灵异步状态或 UAC/锁屏丢失按键抬起事件导致 Win+V 录制与呼出静默失效的问题"
+          },
+          {
+            "type": "fix",
+            "title": "Windows 与底层稳定性加固",
+            "text": "全面加固 14 项 Windows WinUI 3 及共享 Rust 核心崩溃、卡死与高内存风险，覆盖启动、窗口缩放、亚克力背景、退出清理、文件图标、含特殊字符的文件路径、配置原子写入、搜索索引自愈与链接预览内存上限，异常时安全降级或回退 WebView 而非闪退"
+          },
+          {
+            "type": "fix",
+            "title": "Windows OCR 窗口与旧缓存",
+            "text": "修复首次点击「识别图片文字」偶发未弹出窗口的问题，切换引擎后打开历史图片自动按新引擎重新识别，并精简设置页的识别引擎选项"
+          },
+          {
+            "type": "fix",
+            "title": "macOS 自动粘贴与剪贴板时序",
+            "text": "修复原生面板点击卡片无法自动粘贴到微信等沙盒应用的问题（收起面板即刻释放焦点并在关闭后通过 HID 发送粘贴），并拦截新复制或重开面板后的过期粘贴"
+          },
+          {
+            "type": "fix",
+            "title": "macOS 图片识别超时",
+            "text": "将 macOS Vision 图片识别冷编译超时放宽至 60 秒并加入启动后静默预热，解决首次识别反复超时的问题"
+          },
+          {
+            "type": "fix",
+            "title": "全局快捷键与 macOS 编辑器按键",
+            "text": "修复修改快捷键遇到冲突或注册失败时丢失原有快捷键的问题，保持 macOS 面板编辑器撤销/重做与回车粘贴正常，并阻止组合键误删卡片"
+          },
+          {
+            "type": "note",
+            "title": "Windows App Runtime 与回退",
+            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；Windows 10 1709+ 或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "Windows 签名",
+            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
+            "platform": "windows"
+          },
+          {
+            "type": "note",
+            "title": "macOS 版本兼容",
+            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）"
+          },
+          {
+            "type": "note",
+            "title": "旧版兜底与回退（v1.7.0 / v2.0.1）",
+            "text": "历史数据保持向后兼容，如遇无法启动或环境兼容问题，可下载上一 1.x 稳定版 v1.7.0 或 v2.0.1；Windows 安装器默认阻止直接降级，回退前请先卸载 v2.1.0（默认保留数据）再安装旧版"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.0.1",
       "publishedAt": "2026-12-10T04:30:20Z",
       "notes": {
