@@ -18,28 +18,6 @@
             "title": "WinUI 3 empty-history dismissal",
             "text": "Fixed the Windows WinUI 3 main panel failing to dismiss when clicking outside while clipboard history is empty by separating passive focus cleanup from preview focus return and detecting external window switches while inactive",
             "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime & fallback",
-            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+; Windows 10 1709+ or systems without the runtime fall back automatically to WebView, and you can quit vPaste and launch with --main-ui=webview anytime",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows signature",
-            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS compatibility",
-            "text": "Supports macOS 11.0+ on Apple silicon and Intel (Developer ID signed and notarized); Liquid Glass requires macOS 26+, while macOS 11–15 automatically uses native frosted glass (NSVisualEffectView)"
-          },
-          {
-            "type": "note",
-            "title": "Rollback & previous stable (v1.7.0 / v2.1.0)",
-            "text": "History storage remains compatible with v1.7.0 and v2.1.0; on Windows, uninstall v2.1.1 first (user data is kept by default) before installing an older version because the installer blocks direct downgrades"
           }
         ],
         "zh": [
@@ -53,28 +31,6 @@
             "title": "WinUI 3 空历史点击外部关闭",
             "text": "将 WinUI 3 的被动焦点清理与预览窗显式归还焦点解耦，避免排队焦点任务重新激活主面板，并在非活动状态下检测外部前台切换，修复剪贴板历史为空时点击窗口外部无法关闭面板的问题",
             "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime 与回退",
-            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；Windows 10 1709+ 或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows 签名",
-            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS 版本兼容",
-            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）"
-          },
-          {
-            "type": "note",
-            "title": "旧版兜底与回退（v1.7.0 / v2.1.0）",
-            "text": "历史数据保持向后兼容，如遇兼容问题可下载 v1.7.0 或 v2.1.0；Windows 安装器默认阻止直接降级，回退前请先卸载 v2.1.1（默认保留数据）再安装旧版"
           }
         ]
       }
@@ -85,11 +41,6 @@
       "preserveNoteOrder": true,
       "notes": {
         "en": [
-          {
-            "type": "note",
-            "title": "v2.0 native architecture series (for v1.x upgraders)",
-            "text": "vPaste 2.0 is a full native UI rewrite—Windows WinUI 3 and macOS AppKit / SwiftUI with macOS 26 Liquid Glass—delivering faster startup, native system visuals, and typical memory usage reduced from ~1 GB to ~100 MB; if upgrading from v1.x, export a .vphistory backup in Settings first, and keep v1.7.0 available as the previous 1.x fallback"
-          },
           {
             "type": "feature",
             "title": "Pinned cards",
@@ -156,36 +107,9 @@
             "type": "fix",
             "title": "Global shortcuts & macOS editor keys",
             "text": "Fixed shortcut edits dropping existing bindings on conflict or registration failure, preserved undo/redo and Return paste in the macOS panel, and stopped modified Backspace/Delete from removing cards"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime & fallback",
-            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+; Windows 10 1709+ or systems without the runtime fall back automatically to WebView, and you can quit vPaste and launch with --main-ui=webview anytime",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows signature",
-            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS compatibility",
-            "text": "Supports macOS 11.0+ on Apple silicon and Intel (Developer ID signed and notarized); Liquid Glass requires macOS 26+, while macOS 11–15 automatically uses native frosted glass (NSVisualEffectView)"
-          },
-          {
-            "type": "note",
-            "title": "Rollback & previous stable (v1.7.0 / v2.0.1)",
-            "text": "History storage remains compatible with v1.7.0 (last 1.x stable) and v2.0.1; on Windows, uninstall v2.1.0 first (user data is kept by default) before installing an older version because the installer blocks direct downgrades"
           }
         ],
         "zh": [
-          {
-            "type": "note",
-            "title": "v2.0 原生架构系列说明（给 v1.x 升级用户）",
-            "text": "vPaste 2.0 系列已完成双端原生重构——Windows 采用 WinUI 3 原生界面，macOS 采用 AppKit / SwiftUI 原生架构并适配 macOS 26 液态玻璃（Liquid Glass），启动更快、日常内存从约 1 GB 降至约 100 MB、呈现系统级视觉质感；从 v1.x 升级建议先在设置中导出 .vphistory 备份，若遇兼容问题可随时回退至上一 1.x 稳定版 v1.7.0"
-          },
           {
             "type": "feature",
             "title": "单张卡片置顶",
@@ -252,28 +176,6 @@
             "type": "fix",
             "title": "全局快捷键与 macOS 编辑器按键",
             "text": "修复修改快捷键遇到冲突或注册失败时丢失原有快捷键的问题，保持 macOS 面板编辑器撤销/重做与回车粘贴正常，并阻止组合键误删卡片"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime 与回退",
-            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；Windows 10 1709+ 或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows 签名",
-            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS 版本兼容",
-            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）"
-          },
-          {
-            "type": "note",
-            "title": "旧版兜底与回退（v1.7.0 / v2.0.1）",
-            "text": "历史数据保持向后兼容，如遇无法启动或环境兼容问题，可下载上一 1.x 稳定版 v1.7.0 或 v2.0.1；Windows 安装器默认阻止直接降级，回退前请先卸载 v2.1.0（默认保留数据）再安装旧版"
           }
         ]
       }
@@ -377,38 +279,6 @@
             "type": "note",
             "title": "About this changelog (v2.0.1 + v2.0.0)",
             "text": "Because v2.0.0 did not automatically show in-app release notes when upgrading from v1.7.0 and earlier, v2.0.1 fixes that upgrade detection and includes the full v2.0.0 major release highlights so users upgrading directly from v1.x can review all v2.0 changes in one place"
-          },
-          {
-            "type": "note",
-            "title": "Major native rewrite",
-            "text": "Export a .vphistory backup in Settings before upgrading from v1.x to the native Windows and macOS panels"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime & fallback",
-            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+. Supported Windows 10 builds starting at 1709 fall back to WebView if the OS or runtime does not meet those requirements. Quit vPaste and launch with --main-ui=webview to select WebView manually",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows signature",
-            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS compatibility",
-            "text": "Supports macOS 11.0 and later on Apple silicon and Intel (Developer ID signed and notarized). Liquid Glass requires macOS 26 or later. macOS 11–15 uses native frosted glass (NSVisualEffectView) and a compatibility toolbar"
-          },
-          {
-            "type": "note",
-            "title": "Previous stable (v1.7.0)",
-            "text": "History storage is compatible with v1.7.0. To roll back on Windows, uninstall v2.0.1 first to bypass the installer downgrade block. Uninstalling preserves user data by default"
-          },
-          {
-            "type": "note",
-            "title": "RC users (v2.0.0-rc.*)",
-            "text": "If you use a v2.0.0-rc.* build such as v2.0.0-rc.8, install v2.0.1 over your existing setup to switch to the stable channel"
           }
         ],
         "zh": [
@@ -506,38 +376,6 @@
             "type": "note",
             "title": "关于本版更新日志（含 v2.0.0 完整内容）",
             "text": "由于 v2.0.0 尚未适配从 v1.7.0 及更早版本升级时的更新日志自动弹出，v2.0.1 已修复该问题并在本版更新日志与 GitHub Release 说明中一并附上 v2.0.0 大版本的完整更新内容，方便尚未升级到 2.0 的用户直接查看"
-          },
-          {
-            "type": "note",
-            "title": "重大架构重构提醒",
-            "text": "v2.0.1 延续 v2.0 双端跨代原生重构版本，建议从 v1.x 升级前先在设置中导出 .vphistory 历史归档做好备份"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime 与回退",
-            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；低版本 Windows 10（1709+）或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows 签名",
-            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS 版本兼容",
-            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）效果需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）与兼容工具栏"
-          },
-          {
-            "type": "note",
-            "title": "上一稳定版兜底（v1.7.0）",
-            "text": "数据层保持向后兼容，若旧环境无法正常运行可下载上一个稳定版 v1.7.0；Windows 因安装器阻止直接降级，回退前请先卸载 v2.0.1（默认保留数据）再安装 v1.7.0"
-          },
-          {
-            "type": "note",
-            "title": "RC 测试用户升级提醒",
-            "text": "正在使用 v2.0.0-rc.*（如 v2.0.0-rc.8）的用户不会通过 RC 通道自动收到正式版推送，请手动下载安装 v2.0.1 正式版覆盖升级以切回 stable 通道"
           }
         ]
       }
@@ -551,33 +389,6 @@
             "type": "note",
             "title": "Major native rewrite",
             "text": "v2.0.0 is a generational native UI rewrite across Windows and macOS; exporting a .vphistory backup in Settings before upgrading is strongly recommended"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime & fallback",
-            "text": "WinUI 3 requires Windows 10 1809+ and x64 Windows App Runtime 2.6.5+; older supported Windows 10 builds (1709+) or systems without the runtime automatically fall back to WebView, and you can manually switch anytime by quitting vPaste and launching with --main-ui=webview",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows signature",
-            "text": "Windows packages are currently unsigned and may show “Unknown publisher” or SmartScreen warnings",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS compatibility",
-            "text": "Requires macOS 11.0 or later on Apple silicon and Intel (Developer ID signed and notarized); Liquid Glass requires macOS 26+, while macOS 11–15 automatically falls back to native frosted glass (NSVisualEffectView) and a compatibility toolbar"
-          },
-          {
-            "type": "note",
-            "title": "Previous stable (v1.7.0)",
-            "text": "History storage remains backward-compatible with v1.7.0; if your environment cannot run v2.0.0 and you need to roll back on Windows, uninstall v2.0.0 first (user data is preserved by default) before installing v1.7.0, because the Windows installer blocks direct downgrades"
-          },
-          {
-            "type": "note",
-            "title": "RC users (v2.0.0-rc.*)",
-            "text": "Existing v2.0.0-rc.* (such as v2.0.0-rc.8) installations will not automatically receive stable releases over the RC channel; manually download and install v2.0.0 over your existing setup to switch back to the stable channel"
           },
           {
             "type": "feature",
@@ -642,33 +453,6 @@
             "type": "note",
             "title": "重大架构重构提醒",
             "text": "v2.0.0 为双端跨代原生重构版本，建议升级前先在设置中导出 .vphistory 历史归档做好备份"
-          },
-          {
-            "type": "note",
-            "title": "Windows App Runtime 与回退",
-            "text": "WinUI 3 需要 Windows 10 1809+ 与 x64 Windows App Runtime 2.6.5+；低版本 Windows 10（1709+）或未安装运行时将自动安全回退到 WebView，也可随时完全退出后通过 --main-ui=webview 手动切换",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows 签名",
-            "text": "Windows 安装包暂未进行代码签名，可能显示「未知发布者」或 SmartScreen 提示",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "macOS 版本兼容",
-            "text": "最低支持 macOS 11.0（Apple 芯片与 Intel，已完成 Developer ID 签名与公证）；液态玻璃（Liquid Glass）效果需 macOS 26+，macOS 11–15 将自动降级为原生磨砂材质（NSVisualEffectView）与兼容工具栏"
-          },
-          {
-            "type": "note",
-            "title": "上一稳定版兜底（v1.7.0）",
-            "text": "数据层保持向后兼容，若旧环境无法正常运行可下载上一个稳定版 v1.7.0；Windows 因安装器阻止直接降级，回退前请先卸载 v2.0.0（默认保留数据）再安装 v1.7.0"
-          },
-          {
-            "type": "note",
-            "title": "RC 测试用户升级提醒",
-            "text": "正在使用 v2.0.0-rc.*（如 v2.0.0-rc.8）的用户不会通过 RC 通道自动收到正式版推送，请手动下载安装 v2.0.0 正式版覆盖升级以切回 stable 通道"
           },
           {
             "type": "feature",

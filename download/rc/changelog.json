@@ -8,18 +8,6 @@
       "notes": {
         "en": [
           {
-            "type": "note",
-            "title": "Windows App Runtime",
-            "text": "WinUI is the default on Windows x64 and requires the x64 Windows App Runtime 2.6.5 or later. vPaste falls back to WebView if the runtime is unavailable. Use --main-ui=webview to choose WebView explicitly.",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows signature",
-            "text": "Windows packages are unsigned and may show “Unknown publisher” or SmartScreen warnings.",
-            "platform": "windows"
-          },
-          {
             "type": "feature",
             "title": "What’s New",
             "text": "After an upgrade, vPaste shows the changes since your last acknowledged version and makes the release history available from Settings → About → Release notes."
@@ -94,18 +82,6 @@
           }
         ],
         "zh": [
-          {
-            "type": "note",
-            "title": "Windows App Runtime",
-            "text": "Windows x64 默认使用 WinUI，需要 x64 Windows App Runtime 2.6.5 或更新版本。运行时不可用会自动回退到 WebView，也可通过 --main-ui=webview 显式选择。",
-            "platform": "windows"
-          },
-          {
-            "type": "note",
-            "title": "Windows 签名",
-            "text": "Windows 安装包暂未签名，可能显示「未知发布者」或 SmartScreen 提示。",
-            "platform": "windows"
-          },
           {
             "type": "feature",
             "title": "更新日志",
